@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="Le RPG sportif personnel de Wyszhard.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>HERO SYSTEM — Wyszhard</title>
+<style>
+:root{color-scheme:dark;--bg:#10151f;--panel:#1b2432;--panel2:#222e40;--line:#354256;--txt:#f4f6fb;--muted:#a8b4c7;--gold:#e7bd62;--blue:#77b7ed;--red:#e77b7b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:680px;margin:auto;padding:16px 15px 40px}
+header{padding:20px;border-radius:20px;background:linear-gradient(135deg,#20364c,#34283b);margin:8px 0 16px}
+.kicker{font-size:11px;letter-spacing:2px;color:#c7d2e2;font-weight:800}.name{font-size:29px;font-weight:900;margin:6px 0}.sub{color:#d0d9e6;font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.bar{height:10px;background:#ffffff25;border-radius:99px;overflow:hidden;margin:8px 0}.fill{height:100%;background:var(--gold);width:0%;transition:width .2s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:3px}
+nav{display:flex;gap:5px;overflow:auto;border-bottom:1px solid var(--line);margin-bottom:14px}nav button{background:none;color:var(--muted);border:0;border-bottom:2px solid transparent;padding:12px 10px;font-weight:700;white-space:nowrap}nav button.active{color:var(--txt);border-color:var(--gold)}
+h2{font-size:18px;margin:4px 0 12px}.card{margin-bottom:12px}.task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:20px;height:20px;accent-color:var(--gold)}.task label{flex:1}.task b{font-size:13px;color:var(--gold)}.task small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+button,.btn{cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:var(--panel2);color:var(--txt);font-weight:700}.primary{background:#d6ad58;color:#1b1b1b;border:0}.choice{display:flex;gap:8px}.choice button{flex:1}.choice button.selected{outline:2px solid var(--gold)}.hidden{display:none!important}.pill{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--muted)}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--txt);margin:7px 0}
+.listrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border:0}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.danger{color:var(--red)}footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+</style>
+</head>
+<body><main>
+<header>
+ <div class="row"><div class="kicker">HERO ASSOCIATION · MONSTER ASSOCIATION</div><span class="pill" id="factionPill">HÉROS</span></div>
+ <div class="name" id="heroName">WYSZHARD</div><div class="sub" id="rankLine">CLASSE C · RANG 300</div>
+ <div class="row" style="margin-top:20px"><span class="kicker">EXP TOTALE</span><strong id="xpTotal">0 XP</strong></div>
+ <div class="bar"><div class="fill" id="xpBar"></div></div>
+ <div class="row sub"><span id="levelLine">NIVEAU 1</span><span id="xpProgress">0 / 100 XP</span></div>
+</header>
+<section class="stats">
+ <div class="stat"><small>NIVEAU</small><strong id="levelStat">1</strong></div>
+ <div class="stat"><small>MISSIONS</small><strong id="missionStat">0</strong></div>
+ <div class="stat"><small>PUISSANCE</small><strong id="powerStat">1</strong></div>
+</section>
+<nav>
+ <button class="active" data-tab="missions">MISSIONS</button><button data-tab="profile">PROFIL</button><button data-tab="rank">CLASSEMENT</button><button data-tab="history">HISTORIQUE</button>
+</nav>
+<section id="missions">
+ <div class="row"><h2>Quêtes du jour</h2><span class="pill" id="todayCount">0 / 5</span></div>
+ <div class="card"><div class="muted" style="font-size:12px;margin-bottom:5px" id="dateText"></div><div id="taskList"></div></div>
+ <div class="card">
+  <h2>Épreuve spéciale</h2><p class="muted" id="specialInfo">Débloquée après les missions du jour.</p>
+  <button class="primary" id="specialButton" disabled>Valider l'épreuve · +100 XP</button>
+ </div>
+ <p class="note">Les missions sont des exemples adaptables. Une journée de repos peut compter comme une mission. Ne force pas en cas de douleur, de maladie ou de fatigue importante.</p>
+</section>
+<section id="profile" class="hidden">
+ <div class="card"><h2>Identité</h2><label class="muted" for="nameInput">Nom du personnage</label><input id="nameInput" type="text" maxlength="24" value="Wyszhard"><button id="saveName">Enregistrer</button></div>
+ <div class="card"><h2>Choisir sa faction</h2><div class="choice"><button id="heroChoice" class="selected">⚔️ Héros</button><button id="demonChoice">👹 Démon</button></div><p class="note">Changer de faction ne supprime ni ton EXP, ni ton niveau, ni ton historique.</p></div>
+ <div class="card"><h2>Progression</h2><p id="profilePower">Puissance : 1</p><p class="note">La puissance est un indice ludique calculé à partir de ton EXP, pas une mesure médicale ou physique réelle.</p></div>
+</section>
+<section id="rank" class="hidden">
+ <div class="card"><h2 id="rankTitle">Classe C</h2><div class="row"><strong id="rankPosition">Rang 300</strong><span class="pill" id="rankStage">Promotion longue</span></div><p class="note" id="rankExplanation">Les rangs demandent des séries de missions et des épreuves de promotion. L'EXP seule ne donne pas automatiquement un nouveau rang.</p><div class="bar"><div class="fill" id="rankBar"></div></div><p class="note" id="rankProgressText"></p><button class="primary" id="promotionButton" disabled>Épreuve de promotion</button></div>
+ <div class="card"><h2>Échelle des fléaux</h2><div id="threats"></div><p class="note">Les seuils sont réglables dans une prochaine version. La puissance démoniaque peut augmenter sans limite.</p></div>
+ <div class="card"><h2>Adversaires fictifs</h2><p class="note">Le classement rival simulé sera ajouté dans la prochaine itération. Il ne représente pas de vrais joueurs.</p></div>
+</section>
+<section id="history" class="hidden">
+ <div class="card"><h2>Historique des missions</h2><div id="historyList" class="muted">Aucune mission terminée.</div></div>
+ <div class="card"><h2>Sauvegarde</h2><p class="note">Tes données restent sur cet appareil. Exporte régulièrement une copie pour éviter de les perdre.</p><button id="exportButton">Exporter ma sauvegarde</button> <button id="importButton">Importer</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+ <div class="card"><button class="danger" id="resetButton">Réinitialiser la progression</button></div>
+</section>
+<footer>HERO SYSTEM · Prototype personnel de Wyszhard</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const tasks=[
+{id:'push',name:'Pompes',desc:'10 répétitions contrôlées ou variante adaptée',xp:20},
+{id:'legs',name:'Jambes',desc:'15 squats confortables ou variante adaptée',xp:20},
+{id:'core',name:'Gainage',desc:'20 secondes ou exercice de stabilité doux',xp:20},
+{id:'mobility',name:'Mobilité',desc:'Quelques minutes de mobilité tranquille',xp:20},
+{id:'recovery',name:'Récupération',desc:'Repos, hydratation et récupération',xp:20}
+];
+const defaults={name:'Wyszhard',faction:'hero',xp:0,level:1,day:today(),checked:[],specialDone:false,rankClass:0,rank:300,rankMissionCount:0,history:[],totalMissions:0};
+let s={...defaults};try{const v=JSON.parse(localStorage.getItem('wyszhard_longterm_v1')||'null');if(v)s={...defaults,...v}}catch(e){}
+function save(){try{localStorage.setItem('wyszhard_longterm_v1',JSON.stringify(s))}catch(e){}}
+function refreshDay(){if(s.day!==today()){s.day=today();s.checked=[];s.specialDone=false;save()}}
+function level(){return Math.floor(s.xp/100)+1}
+function className(){return ['C','B','A','S'][s.rankClass]}
+function xpToNext(){return s.xp%100}
+function rankRequirements(){return [30,45,60,80][s.rankClass]||80}
+function progress(){return Math.min(100,s.rankMissionCount/rankRequirements()*100)}
+function threat(){const thresholds=[0,500,1500,3500,7000,12000,20000];const names=['LOUP','TIGRE','DÉMON','DRAGON','CÉLESTE','COSMIQUE','DIEU'];let n=0;thresholds.forEach((v,i)=>{if(s.xp>=v)n=i});return names[n]}
+function gain(xp,reason){s.xp+=xp;s.level=level();s.totalMissions++;s.rankMissionCount++;s.history.unshift({date:new Date().toLocaleString('fr-FR'),reason,xp});s.history=s.history.slice(0,200);save();render()}
+function render(){
+ refreshDay();s.level=level();
+ $('heroName').textContent=s.name.toUpperCase();$('factionPill').textContent=s.faction==='hero'?'HÉROS':'DÉMON';
+ $('rankLine').textContent=s.faction==='hero'?`CLASSE ${className()} · RANG ${s.rank}`:`FLÉAU ${threat()} · PUISSANCE ${s.xp+1}`;
+ $('xpTotal').textContent=s.xp+' XP';$('xpBar').style.width=xpToNext()+'%';$('levelLine').textContent='NIVEAU '+s.level;$('xpProgress').textContent=xpToNext()+' / 100 XP';
+ $('levelStat').textContent=s.level;$('missionStat').textContent=s.totalMissions;$('powerStat').textContent=s.xp+1;
+ $('dateText').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+ $('taskList').innerHTML=tasks.map(t=>`<div class="task"><input type="checkbox" id="t-${t.id}" ${s.checked.includes(t.id)?'checked':''}><label for="t-${t.id}"><strong>${t.name}</strong><small>${t.desc}</small></label><b>+${t.xp} XP</b></div>`).join('');
+ tasks.forEach(t=>{$('t-'+t.id).onchange=e=>{if(e.target.checked&&!s.checked.includes(t.id)){s.checked.push(t.id);gain(t.xp,t.name)}else if(!e.target.checked){e.target.checked=true}}});
+ $('todayCount').textContent=s.checked.length+' / '+tasks.length;
+ const all=s.checked.length===tasks.length;$('specialButton').disabled=!all||s.specialDone;$('specialInfo').textContent=s.specialDone?'Épreuve quotidienne déjà validée.':all?'Toutes les missions du jour sont terminées.':'Termine les missions du jour pour débloquer cette épreuve.';
+ $('heroChoice').classList.toggle('selected',s.faction==='hero');$('demonChoice').classList.toggle('selected',s.faction==='demon');$('nameInput').value=s.name;
+ $('profilePower').textContent='Puissance : '+(s.xp+1);
+ if(s.faction==='hero'){
+  $('rankTitle').textContent='CLASSE '+className();$('rankPosition').textContent='Rang '+s.rank;$('rankStage').textContent='Étape '+(s.rankClass+1)+' / 4';
+  $('rankExplanation').textContent='Pour améliorer ton rang, il faut accomplir un grand nombre de missions validées. L’EXP fait progresser ton niveau, mais ne donne pas directement une promotion.';
+  $('rankBar').style.width=progress()+'%';$('rankProgressText').textContent=s.rankMissionCount+' / '+rankRequirements()+' missions vers le prochain palier.';
+  $('promotionButton').disabled=s.rankMissionCount<rankRequirements();
+  $('promotionButton').textContent=s.rank===1?'Épreuve de passage en classe suivante':'Épreuve de promotion de rang';
+ }else{
+  $('rankTitle').textContent='FLÉAU '+threat();$('rankPosition').textContent='Puissance '+(s.xp+1);$('rankStage').textContent='Sans plafond';
+  $('rankExplanation').textContent='Ton niveau de fléau évolue selon ta puissance accumulée. Tu peux continuer à gagner de la puissance sans limite.';
+  $('rankBar').style.width=(s.xp%100)+'%';$('rankProgressText').textContent='Niveau '+s.level+' · '+s.xp+' XP cumulés.';$('promotionButton').disabled=true;$('promotionButton').textContent='Progression continue';
+ }
+ $('threats').innerHTML=[['Loup','0 XP'],['Tigre','500 XP'],['Démon','1 500 XP'],['Dragon','3 500 XP'],['Céleste','7 000 XP'],['Cosmique','12 000 XP'],['Dieu','20 000 XP']].map(x=>`<div class="listrow"><span>${x[0]}</span><span class="muted">${x[1]}</span></div>`).join('');
+ $('historyList').innerHTML=s.history.length?s.history.map(h=>`<div class="listrow"><span>${h.reason}<small class="muted" style="display:block">${h.date}</small></span><b>+${h.xp} XP</b></div>`).join(''):'Aucune mission terminée.';
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['missions','profile','rank','history'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab))});
+$('saveName').onclick=()=>{s.name=$('nameInput').value.trim().slice(0,24)||'Wyszhard';save();render()};
+$('heroChoice').onclick=()=>{s.faction='hero';save();render()};$('demonChoice').onclick=()=>{s.faction='demon';save();render()};
+$('specialButton').onclick=()=>{if(s.checked.length!==tasks.length||s.specialDone)return;s.specialDone=true;s.xp+=100;s.history.unshift({date:new Date().toLocaleString('fr-FR'),reason:'Épreuve quotidienne',xp:100});s.history=s.history.slice(0,200);save();render()};
+$('promotionButton').onclick=()=>{if(s.faction!=='hero'||s.rankMissionCount<rankRequirements())return;
+ if(s.rank>1){s.rank=Math.max(1,s.rank-1);s.rankMissionCount=0;save();render();alert('Promotion obtenue ! Tu gagnes une place dans la classe '+className()+'.')}
+ else if(s.rankClass<3){const next=[['B',200],['A',100],['S',15]][s.rankClass];if(confirm('Réussir cette épreuve te fait passer en classe '+next[0]+', rang '+next[1]+'.')){s.rankClass++;s.rank=next[1];s.rankMissionCount=0;save();render()}}
+ else{alert('Tu es S-1 : le sommet de l’Association des héros !')}
+};
+$('exportButton').onclick=()=>{const blob=new Blob([JSON.stringify(s,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wyszhard-sauvegarde.json';a.click();URL.revokeObjectURL(a.href)};
+$('importButton').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text());if(typeof v.xp!=='number'||typeof v.name!=='string')throw 0;s={...defaults,...v};save();render();alert('Sauvegarde importée.')}catch{alert('Fichier invalide.')}};
+$('resetButton').onclick=()=>{if(confirm('Réinitialiser toute ta progression ? Exporte une sauvegarde avant si tu veux la conserver.')){s={...defaults};save();render()}};
+render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
