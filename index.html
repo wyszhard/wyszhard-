@@ -95,7 +95,7 @@ header:after{content:"";position:absolute;inset:-60% -30%;pointer-events:none;ba
 .session-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.session-choice button{padding:13px 5px;min-height:62px}.session-choice button.selected{outline:2px solid #8bcaff;box-shadow:0 0 22px rgba(74,157,255,.25)}
 .session-card{border:1px solid rgba(120,180,255,.3);background:linear-gradient(145deg,rgba(20,42,72,.92),rgba(9,17,32,.96))}
 @media(max-width:390px){.session-choice button{font-size:12px}}
-</style>
+.session-workout{display:grid;gap:9px;margin:12px 0}.session-exercise{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#1b2b40dd,#101827ee);text-align:left}.session-exercise input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}.session-exercise strong{display:block;font-size:14px}.session-exercise small{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.45}.session-exercise.done{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,#101827)}.session-xp{font-size:clamp(34px,10vw,54px);font-weight:1000;color:var(--accent);text-shadow:0 0 22px rgba(var(--glow),.35);text-align:center;margin:8px 0}.session-rest{padding:10px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:12px;text-align:center}</style>
 </head>
 <body><main>
 <header>
@@ -120,8 +120,10 @@ header:after{content:"";position:absolute;inset:-60% -30%;pointer-events:none;ba
   <div class="kicker">PROTOCOLE D’ENTRAÎNEMENT</div><h2 style="margin-top:7px">Choisis ta séance du jour</h2>
   <p class="note">Adapte l’effort à ton énergie, pas à la pression du classement.</p>
   <div class="session-choice"><button type="button" data-session="easy" class="selected">FACILE<br><small>+50 EXP</small></button><button type="button" data-session="medium">MOYENNE<br><small>+100 EXP</small></button><button type="button" data-session="hard">DIFFICILE<br><small>+175 EXP</small></button></div>
-  <p id="sessionPlan" class="note" style="margin:12px 0">Récupération active, mobilité et activité douce.</p>
-  <button type="button" class="primary" id="sessionValidate" style="width:100%">Valider ma séance</button>
+  <p id="sessionPlan" class="note" style="margin:12px 0">Choisis une difficulté pour afficher ta séance complète.</p>
+  <div id="sessionWorkout" class="session-workout" aria-live="polite"></div>
+  <p id="sessionProgress" class="note" style="margin:8px 0">Coche les exercices au fur et à mesure.</p>
+  <button type="button" class="primary" id="sessionValidate" style="width:100%" disabled>Termine les exercices pour valider</button>
   <p id="sessionStatus" class="note" style="margin-bottom:0">Une séance spéciale par jour. Le repos reste une option valable.</p>
  </div>
  <div class="card"><h2>Épreuve spéciale</h2><p class="muted" id="specialInfo">Débloquée après les missions du jour.</p><button class="primary" id="specialButton" disabled>Valider l'épreuve</button></div>
@@ -466,23 +468,60 @@ $('importFile').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0
 $('resetButton').onclick=()=>{if(confirm('Réinitialiser toute ta progression ? Exporte une sauvegarde avant si tu veux la conserver.')){s={...defaults};save();render()}};
 
 let selectedSession='easy';
+let sessionChecks=[];
 const sessionRewards={easy:50,medium:100,hard:175};
-const sessionPlans={easy:'Récupération active : mobilité douce, marche tranquille et retour au calme.',medium:'Séance équilibrée : renforcement général, technique et pauses régulières.',hard:'Séance plus exigeante mais maîtrisée : travail technique et renforcement adapté, sans aller à l’échec.'};
+const sessionNames={easy:'Séance facile',medium:'Séance moyenne',hard:'Séance difficile'};
+function sessionLevelBand(){return Math.min(4,Math.floor(Math.max(0,(s.level||1)-1)/10));}
+function makeSessionPlan(){
+ const band=sessionLevelBand();
+ const push=[6,8,10,12,14][band], squat=[8,10,12,14,16][band];
+ const plank=[15,20,25,30,35][band], walk=[5,6,8,9,10][band];
+ const plans={
+  easy:[
+   ['Mobilité douce','3 minutes','Épaules, hanches et chevilles en mouvements confortables.'],
+   ['Marche tranquille',walk+' minutes','Allure facile : tu dois pouvoir parler sans être essoufflé.'],
+   ['Assis-debout ou squats faciles','2 × '+Math.max(5,Math.round(squat*.6))+' répétitions','Mouvement contrôlé, avec une chaise stable si besoin.'],
+   ['Retour au calme','2 minutes','Respiration tranquille et relâchement.']
+  ],
+  medium:[
+   ['Échauffement','4 minutes','Marche sur place et mobilité dynamique douce.'],
+   ['Pompes adaptées','2 × '+push+' répétitions','Choisis pompes classiques, inclinées ou sur les genoux pour garder une technique propre.'],
+   ['Squats','2 × '+squat+' répétitions','Descends seulement dans une amplitude confortable.'],
+   ['Marche active ou corde à sauter douce',walk+' minutes','Choisis la marche si tu n’as pas de corde ou si les sauts gênent.'],
+   ['Gainage','2 × '+plank+' secondes','Garde une posture stable ; arrête la série si elle se dégrade.'],
+   ['Retour au calme','2 minutes','Récupération et respiration.']
+  ],
+  hard:[
+   ['Échauffement progressif','5 minutes','Marche active, mobilité et répétitions faciles des mouvements prévus.'],
+   ['Pompes adaptées','3 × '+push+' répétitions','Garde 2 à 3 répétitions en réserve ; variante inclinée ou sur les genoux si nécessaire.'],
+   ['Squats contrôlés','3 × '+squat+' répétitions','Pas de vitesse forcée, priorité à la stabilité.'],
+   ['Marche rapide ou course-marche',walk+' minutes','Alterne course légère et marche. Tu dois pouvoir reprendre ton souffle.'],
+   ['Gainage','2 × '+plank+' secondes','Arrête avant de perdre la posture.'],
+   ['Retour au calme','3 minutes','Marche lente et mobilité douce.']
+  ]
+ };
+ return plans[selectedSession].map((x,i)=>({name:x[0],dose:x[1],desc:x[2],id:selectedSession+'-'+i}));
+}
 function renderSession(){
  document.querySelectorAll('[data-session]').forEach(b=>b.classList.toggle('selected',b.dataset.session===selectedSession));
- $('sessionPlan').textContent=sessionPlans[selectedSession];
+ const plan=makeSessionPlan();
  const claimed=s.sessionDay===today();
- $('sessionValidate').disabled=claimed;
- $('sessionValidate').textContent=claimed?'Séance du jour validée ✓':'Valider ma séance · +'+sessionRewards[selectedSession]+' EXP';
- $('sessionStatus').textContent=claimed?'Récompense déjà obtenue aujourd’hui.':"Choisis selon ton état du jour. Une séance facile compte aussi.";
+ $('sessionPlan').innerHTML='<b>'+sessionNames[selectedSession]+' · niveau '+(s.level||1)+'</b><br>Une séance guidée, adaptée à ton niveau. Prends 60 à 90 secondes de repos entre les séries, davantage si nécessaire.';
+ $('sessionWorkout').innerHTML='<div class="session-xp">+'+sessionRewards[selectedSession]+' EXP</div>'+plan.map((x,i)=>`<label class="session-exercise ${sessionChecks[i]?'done':''}"><input type="checkbox" data-session-check="${i}" ${sessionChecks[i]?'checked':''} ${claimed?'disabled':''}><span><strong>${i+1}. ${x.name} — ${x.dose}</strong><small>${x.desc}</small></span></label>`).join('')+'<div class="session-rest">Respecte les pauses. Si tu es malade, blessé ou ressens une douleur, arrête et choisis le repos.</div>';
+ document.querySelectorAll('[data-session-check]').forEach(el=>el.addEventListener('change',e=>{sessionChecks[Number(e.target.dataset.sessionCheck)]=e.target.checked;renderSession()}));
+ const done=sessionChecks.filter(Boolean).length;
+ $('sessionProgress').textContent=claimed?'Séance du jour déjà validée.':done+' / '+plan.length+' exercices terminés.';
+ $('sessionValidate').disabled=claimed||done!==plan.length;
+ $('sessionValidate').textContent=claimed?'Séance du jour validée ✓':done===plan.length?'Valider ma séance · +'+sessionRewards[selectedSession]+' EXP':'Termine les exercices pour valider';
 }
-document.querySelectorAll('[data-session]').forEach(b=>b.addEventListener('click',()=>{selectedSession=b.dataset.session;renderSession()}));
+document.querySelectorAll('[data-session]').forEach(b=>b.addEventListener('click',()=>{selectedSession=b.dataset.session;sessionChecks=[];renderSession()}));
 $('sessionValidate').addEventListener('click',()=>{
- if(s.sessionDay===today())return;
+ const plan=makeSessionPlan();
+ if(s.sessionDay===today()||sessionChecks.filter(Boolean).length!==plan.length)return;
  s.sessionDay=today();const xp=sessionRewards[selectedSession];
- gain(xp,'Séance '+({easy:'facile',medium:'moyenne',hard:'difficile'}[selectedSession]),'strength');
+ gain(xp,sessionNames[selectedSession]+' terminée ('+plan.length+' exercices)','strength');
  save();render();renderSession();
- showUpgrade('SÉANCE VALIDÉE','ENTRAÎNEMENT','+'+xp+' EXP','#8bcaff','90,180,255','PROTOCOLE ACCOMPLI');
+ showUpgrade('SÉANCE TERMINÉE','ENTRAÎNEMENT','+'+xp+' EXP','#8bcaff','90,180,255','TOUS LES EXERCICES VALIDÉS');
 });
 render();
 renderSession();
