@@ -9,18 +9,18 @@
 <title>HERO SYSTEM — Wyszhard</title>
 <style>
 :root{color-scheme:dark;--bg:#10151f;--panel:#1b2432;--panel2:#222e40;--line:#354256;--txt:#f4f6fb;--muted:#a8b4c7;--gold:#e7bd62;--blue:#77b7ed;--red:#e77b7b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 5%,rgba(75,125,180,.22),transparent 38%),radial-gradient(ellipse at 90% 45%,rgba(125,75,170,.16),transparent 42%),linear-gradient(155deg,#090e18 0%,#121d2c 48%,#090d16 100%);background-attachment:fixed;color:var(--txt);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 main{max-width:680px;margin:auto;padding:16px 15px 40px}
-header{padding:20px;border-radius:20px;background:linear-gradient(135deg,#20364c,#34283b);margin:8px 0 16px}
+header{padding:22px;border-radius:22px;background:radial-gradient(circle at 85% 15%,rgba(var(--glow),.2),transparent 42%),linear-gradient(135deg,#20364c,#34283b);margin:8px 0 16px;box-shadow:0 14px 34px #0005,inset 0 1px 0 #ffffff18}
 .kicker{font-size:11px;letter-spacing:2px;color:#c7d2e2;font-weight:800}.name{font-size:29px;font-weight:900;margin:6px 0}.sub{color:#d0d9e6;font-size:13px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px}.bar{height:10px;background:#ffffff25;border-radius:99px;overflow:hidden;margin:8px 0}.fill{height:100%;background:var(--gold);width:0%;transition:width .2s}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}.stat,.card{background:linear-gradient(145deg,rgba(32,45,65,.94),rgba(17,25,39,.94));border:1px solid color-mix(in srgb,var(--accent,#77b7ed) 24%,var(--line));border-radius:17px;padding:14px;box-shadow:0 10px 28px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.04);backdrop-filter:blur(8px)}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:3px}
 nav{display:flex;gap:5px;overflow:auto;border-bottom:1px solid var(--line);margin-bottom:14px}nav button{background:none;color:var(--muted);border:0;border-bottom:2px solid transparent;padding:12px 10px;font-weight:700;white-space:nowrap}nav button.active{color:var(--txt);border-color:var(--gold)}
 h2{font-size:18px;margin:4px 0 12px}.card{margin-bottom:12px}.task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:20px;height:20px;accent-color:var(--gold)}.task label{flex:1}.task b{font-size:13px;color:var(--gold)}.task small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
-button,.btn{cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:var(--panel2);color:var(--txt);font-weight:700}.primary{background:#d6ad58;color:#1b1b1b;border:0}.choice{display:flex;gap:8px}.choice button{flex:1}.choice button.selected{outline:2px solid var(--gold)}.hidden{display:none!important}.pill{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--muted)}
+button,.btn{cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:linear-gradient(145deg,#29384d,#1a2535);color:var(--txt);font-weight:750;transition:transform .12s,filter .15s,box-shadow .15s;box-shadow:0 3px 0 #080d15,0 7px 16px #0003}button:active,.btn:active{transform:translateY(2px) scale(.98);filter:brightness(1.2);box-shadow:0 1px 0 #080d15}button:disabled{opacity:.42;box-shadow:none}.primary{background:#d6ad58;color:#1b1b1b;border:0}.choice{display:flex;gap:8px}.choice button{flex:1}.choice button.selected{outline:2px solid var(--gold)}.hidden{display:none!important}.pill{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--muted)}
 input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--txt);margin:7px 0}
 .listrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border:0}
-.note{font-size:12px;color:var(--muted);line-height:1.5}.danger{color:var(--red)}footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}.quest-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.quest-tools button{padding:8px 11px}.timer-readout{font-variant-numeric:tabular-nums;font-size:18px;font-weight:800}.quest-card{padding:12px 0;border-bottom:1px solid var(--line)}.quest-card.done{opacity:.72}.quest-card small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.quest-card b{font-size:13px;color:var(--gold)}.quest-card input[type=number]{width:76px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--txt)}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.danger{color:var(--red)}footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}.quest-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.quest-tools button{padding:8px 11px}.timer-readout{font-variant-numeric:tabular-nums;font-size:18px;font-weight:800}.quest-card{padding:14px;margin:10px 0;border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));border-radius:14px;background:linear-gradient(145deg,#202c3dce,#111a28e8);box-shadow:0 8px 22px #0002}.quest-card.done{opacity:.72}.quest-card small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.quest-card b{font-size:13px;color:var(--gold)}.quest-card input[type=number]{width:76px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--txt)}
 .flip-wrap{display:inline-grid;perspective:700px;vertical-align:middle;min-width:1ch}.flip-wrap span{grid-area:1/1;display:inline-block;backface-visibility:hidden;transform-origin:50% 50%}.flip-old{animation:flipOut .38s ease-in forwards}.flip-new{transform:rotateX(-90deg);animation:flipIn .42s .22s cubic-bezier(.2,.7,.2,1) forwards;color:var(--gold)}
 @keyframes flipOut{to{transform:rotateX(90deg);opacity:0}}@keyframes flipIn{to{transform:rotateX(0);opacity:1}}
 
@@ -60,6 +60,20 @@ nav button.active{border-color:var(--accent);color:var(--accent)}
 
 @media(prefers-reduced-motion:reduce){.flip-old,.flip-new{animation:none}.flip-new{transform:none}}
 .rival{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.rival:last-child{border:0}.avatar{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#334155,#111827);border:1px solid var(--line);font-size:19px}.rival small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.rival .score{font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}.achievement-grid,.skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.achievement{padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--panel2);min-height:100px}.achievement.locked{opacity:.42;filter:grayscale(1)}.achievement strong{display:block;margin:5px 0}.achievement small{color:var(--muted);font-size:11px}.skill{padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--panel2)}.skill button{width:100%;margin-top:9px}.boss-ring{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;margin:10px auto 14px;border:3px solid var(--accent);box-shadow:0 0 24px rgba(var(--glow),.25);font-size:27px;font-weight:900}.legend-hero{padding:22px 14px;text-align:center;border:1px solid #a78bfa;border-radius:16px;background:radial-gradient(circle at 50% 0%,rgba(167,139,250,.22),transparent 65%),#171526;box-shadow:0 0 28px rgba(167,139,250,.13)}.legend-tier{font-size:clamp(34px,10vw,54px);font-weight:1000;letter-spacing:2px;color:#d8c5ff;text-shadow:0 0 22px rgba(167,139,250,.65)}.legend-lock{padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted)}.tag{display:inline-block;font-size:10px;letter-spacing:1px;border:1px solid var(--line);border-radius:99px;padding:4px 7px;color:var(--muted)}
+
+.task-overlay{position:fixed;inset:0;z-index:120;background:radial-gradient(circle at 50% 25%,#263c59 0%,#101827 48%,#070b12 100%);display:grid;place-items:center;padding:18px;overflow:auto}
+.task-screen{width:min(100%,520px);min-height:min(760px,92dvh);display:flex;flex-direction:column;justify-content:space-between;padding:18px 8px 26px;text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(var(--glow),.16),transparent 58%)}
+.task-screen-title{font-size:clamp(25px,7vw,36px);font-weight:900;margin-top:30px}
+.task-big-time{font-size:clamp(78px,21vw,132px);font-weight:300;letter-spacing:-4px;font-variant-numeric:tabular-nums;margin:25px 0;text-shadow:0 0 34px color-mix(in srgb,var(--accent) 55%,transparent)}
+.task-counter-row{display:flex;align-items:center;justify-content:center;gap:28px;margin:30px 0}
+.task-counter-row button{width:72px;height:72px;border-radius:50%;font-size:34px}
+.task-big-count{font-size:clamp(76px,22vw,130px);font-weight:900;font-variant-numeric:tabular-nums}
+.task-target{color:var(--muted);font-size:15px;margin:12px 0 24px}
+.task-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.task-actions button{min-width:105px;padding:15px 20px;min-height:56px}.task-actions .primary{min-width:155px;font-size:17px;box-shadow:0 0 24px rgba(var(--glow),.28)}.task-overlay{background:radial-gradient(ellipse at 50% 24%,rgba(var(--glow),.23),transparent 55%),linear-gradient(160deg,#070c16,#101a29 58%,#060a12);backdrop-filter:blur(12px)}
+#taskBack{align-self:flex-start}
+@media(prefers-reduced-motion:no-preference){.task-screen{animation:taskIn .22s ease-out}@keyframes taskIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}}
+
 </style>
 </head>
 <body><main>
@@ -116,6 +130,21 @@ nav button.active{border-color:var(--accent);color:var(--accent)}
  <div class="card"><button id="resetButton" class="danger">Réinitialiser la progression</button></div>
 </section>
 <footer>HERO SYSTEM · Association des héros · Dossier Wyszhard</footer>
+
+<div class="task-overlay hidden" id="taskOverlay" role="dialog" aria-modal="true">
+ <div class="task-screen">
+  <div class="row"><button id="taskBack">← Retour</button><span class="pill" id="taskXp">MISSION</span></div>
+  <div class="task-screen-title" id="taskTitle">Mission</div>
+  <p class="note" id="taskDescription"></p>
+  <div class="task-big-time" id="taskBigTime">00:00</div>
+  <div class="task-counter-row hidden" id="taskCounterRow"><button id="countMinus" aria-label="Retirer une répétition">−</button><div class="task-big-count" id="taskBigCount">0</div><button id="countPlus" aria-label="Ajouter une répétition">+</button></div>
+  <div class="task-target" id="taskTarget"></div>
+  <div class="task-actions" id="timerActions"><button class="primary" id="timerStart">Démarrer</button><button id="timerPause">Pause</button><button id="timerReset">Réinitialiser</button></div>
+  <div class="task-actions hidden" id="countActions"><button class="primary" id="countValidate">Valider la mission</button></div>
+  <div class="task-actions hidden" id="simpleActions"><button class="primary" id="simpleValidate">Valider la mission</button></div>
+  <p class="note" id="taskHint">Privilégie une exécution propre et arrête si tu ressens une douleur.</p>
+ </div>
+</div>
 </main>
 <div class="upgrade-overlay" id="upgradeOverlay" aria-live="assertive" role="dialog" aria-modal="true">
  <div class="upgrade-card" id="upgradeCard"><div class="upgrade-flare"></div><div class="upgrade-kicker" id="upgradeKicker">PROGRESSION VALIDÉE</div><div class="upgrade-old" id="upgradeOld"></div><div class="upgrade-new" id="upgradeNew"></div><div class="upgrade-sub" id="upgradeSub">NOUVEAU PALIER</div></div>
@@ -212,16 +241,8 @@ function currentProgress(t){return Math.max(0,Math.min(t.target,Number(s.progres
 function completeTask(t){if(taskDone(t))return;s.progress[t.id]=t.target;s.checked.push(t.id);gain(t.xp,t.name)}
 function renderTask(t){
  const done=taskDone(t),val=currentProgress(t);let control='';
- if(t.kind==='count'){
-  control=`<div class="quest-tools"><button data-act="minus" data-id="${t.id}" ${done?'disabled':''}>−</button><input aria-label="Progression" type="number" min="0" max="${t.target}" step="1" value="${val}" data-act="set" data-id="${t.id}" ${done?'disabled':''}><span class="muted">/ ${t.target} ${t.unit}</span><button data-act="plus" data-id="${t.id}" ${done?'disabled':''}>+</button></div>`;
- }else if(t.kind==='time'){
-  const tm=s.timers[t.id]||{elapsed:val,running:false,startedAt:0};
-  const elapsed=Math.min(t.target,Math.floor((tm.elapsed||0)+(tm.running?(Date.now()-tm.startedAt)/1000:0)));
-  control=`<div class="quest-tools"><span class="timer-readout">${formatTime(elapsed)}</span><button data-act="start" data-id="${t.id}" ${done||tm.running?'disabled':''}>${elapsed?'Reprendre':'Démarrer'}</button><button data-act="pause" data-id="${t.id}" ${done||!tm.running?'disabled':''}>Pause</button><button data-act="reset" data-id="${t.id}" ${done||!elapsed?'disabled':''}>Réinitialiser</button></div><div class="note">Objectif : ${formatTime(t.target)} · Temps actif uniquement.</div>`;
- }else{
-  control=`<div class="quest-tools"><button data-act="check" data-id="${t.id}" ${done?'disabled':''}>Valider la récupération</button></div>`;
- }
- return `<div class="quest-card ${done?'done':''}"><div class="row"><strong>${t.name}</strong><b>+${t.xp} XP</b></div><small>${t.desc}</small>${control}${done?'<p class="note">Quête terminée ✓</p>':''}</div>`;
+ if(t.kind==='count'||t.kind==='time'||t.kind==='check'){ control=''; }
+ return `<div class="quest-card ${done?'done':''}"><div class="row"><strong>${t.name}</strong><b>+${t.xp} XP</b></div><small>${t.desc}</small><div class="quest-tools"><button class="primary" data-open-task="${t.id}" ${done?'disabled':''}>${t.kind==='time'?'Ouvrir le chrono':t.kind==='count'?'Ouvrir le compteur':'Ouvrir la mission'}</button>${done?'<span class="note">Quête terminée ✓</span>':''}</div>`;
 }
 function handleTaskAction(action,id,inputValue){
  const t=tasks.find(x=>x.id===id);if(!t||taskDone(t))return;
@@ -236,6 +257,44 @@ function handleTaskAction(action,id,inputValue){
  if(action==='reset'){tm={elapsed:0,running:false,startedAt:0};s.timers[id]=tm;s.progress[id]=0}
  save();render();
 }
+
+let activeTaskId=null;
+function taskElapsed(t){const tm=s.timers[t.id]||{elapsed:0,running:false,startedAt:0};return Math.min(t.target,Math.floor((tm.elapsed||0)+(tm.running?(Date.now()-tm.startedAt)/1000:0)))}
+function openTask(id){
+ const t=tasks.find(x=>x.id===id);if(!t||taskDone(t))return;activeTaskId=id;
+ $('taskOverlay').classList.remove('hidden');$('taskTitle').textContent=t.name;$('taskDescription').textContent=t.desc;$('taskXp').textContent='+'+t.xp+' XP';
+ $('taskBigTime').classList.toggle('hidden',t.kind!=='time');$('taskCounterRow').classList.toggle('hidden',t.kind!=='count');
+ $('timerActions').classList.toggle('hidden',t.kind!=='time');$('countActions').classList.toggle('hidden',t.kind!=='count');$('simpleActions').classList.toggle('hidden',t.kind!=='check');
+ if(t.kind==='time'){$('taskTarget').textContent='Objectif : '+formatTime(t.target)+' · Le chrono compte uniquement le temps actif.';updateTaskScreen()}
+ else if(t.kind==='count'){$('taskTarget').textContent='Objectif : '+t.target+' '+t.unit;$('taskBigCount').textContent=currentProgress(t)}
+ else {$('taskTarget').textContent='Prends le temps nécessaire.'}
+}
+function closeTask(){$('taskOverlay').classList.add('hidden');activeTaskId=null;render()}
+function updateTaskScreen(){
+ const t=tasks.find(x=>x.id===activeTaskId);if(!t||t.kind!=='time')return;
+ const tm=s.timers[t.id]||{elapsed:0,running:false,startedAt:0};const elapsed=taskElapsed(t);
+ $('taskBigTime').textContent=formatTime(elapsed);$('timerStart').textContent=tm.running?'En cours…':elapsed?'Reprendre':'Démarrer';$('timerStart').disabled=tm.running;$('timerPause').disabled=!tm.running;$('timerReset').disabled=elapsed===0&&!tm.running;
+ $('taskTarget').textContent=elapsed>=t.target?'Objectif atteint !': 'Objectif : '+formatTime(t.target)+' · Temps actif uniquement.';
+ if(elapsed>=t.target&&!taskDone(t)){tm.elapsed=t.target;tm.running=false;tm.startedAt=0;s.timers[t.id]=tm;completeTask(t);$('taskTarget').textContent='Mission terminée ✓';closeTask()}
+}
+function changeCount(delta){
+ const t=tasks.find(x=>x.id===activeTaskId);if(!t||t.kind!=='count')return;
+ const v=Math.max(0,Math.min(t.target,currentProgress(t)+delta));s.progress[t.id]=v;$('taskBigCount').textContent=v;save();
+ if(v>=t.target){completeTask(t);closeTask()}else renderTaskListOnly();
+}
+function renderTaskListOnly(){ $('taskList').innerHTML=tasks.map(renderTask).join('');bindTaskButtons(); }
+function bindTaskButtons(){
+ $('taskList').querySelectorAll('[data-open-task]').forEach(el=>el.addEventListener('click',()=>openTask(el.dataset.openTask)));
+}
+$('taskBack').onclick=closeTask;
+$('countMinus').onclick=()=>changeCount(-1);$('countPlus').onclick=()=>changeCount(1);
+$('countValidate').onclick=()=>{const t=tasks.find(x=>x.id===activeTaskId);if(t&&currentProgress(t)>=t.target){completeTask(t);closeTask()}};
+$('simpleValidate').onclick=()=>{const t=tasks.find(x=>x.id===activeTaskId);if(t){completeTask(t);closeTask()}};
+$('timerStart').onclick=()=>{const t=tasks.find(x=>x.id===activeTaskId);if(!t)return;let tm=s.timers[t.id]||{elapsed:0,running:false,startedAt:0};if(!tm.running){tm.running=true;tm.startedAt=Date.now();s.timers[t.id]=tm;save();updateTaskScreen();renderTaskListOnly()}};
+$('timerPause').onclick=()=>{const t=tasks.find(x=>x.id===activeTaskId);if(!t)return;handleTaskAction('pause',t.id);updateTaskScreen()};
+$('timerReset').onclick=()=>{const t=tasks.find(x=>x.id===activeTaskId);if(!t)return;handleTaskAction('reset',t.id);updateTaskScreen()};
+setInterval(()=>{if(activeTaskId)updateTaskScreen()},250);
+
 function render(){
  refreshDay();s.level=level();tasks=dailyTasks();setTheme();
  $('heroName').textContent=s.name.toUpperCase();$('factionPill').textContent=s.faction==='hero'?'HÉROS':'DÉMON';
@@ -246,8 +305,7 @@ function render(){
  const tier=tierNow();
  $('difficultyText').textContent='Difficulté actuelle : palier '+(tier+1)+'/6 · Niveau '+s.level+'/1000 · '+(s.faction==='hero'?'Classe '+className()+' / rang '+s.rank:'Fléau '+threat());
  $('taskList').innerHTML=tasks.map(renderTask).join('');
- $('taskList').querySelectorAll('[data-act]').forEach(el=>el.addEventListener('click',()=>handleTaskAction(el.dataset.act,el.dataset.id)));
- $('taskList').querySelectorAll('input[data-act="set"]').forEach(el=>el.addEventListener('change',()=>handleTaskAction('set',el.dataset.id,el.value)));
+ bindTaskButtons();
  const finished=s.checked.filter(id=>tasks.some(t=>t.id===id)).length;
  $('todayCount').textContent=finished+' / '+tasks.length;
  const specialUnlocked=finished>=3,specialXP=80+tier*10;
