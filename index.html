@@ -95,12 +95,49 @@ header:after{content:"";position:absolute;inset:-60% -30%;pointer-events:none;ba
 .session-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.session-choice button{padding:13px 5px;min-height:62px}.session-choice button.selected{outline:2px solid #8bcaff;box-shadow:0 0 22px rgba(74,157,255,.25)}
 .session-card{border:1px solid rgba(120,180,255,.3);background:linear-gradient(145deg,rgba(20,42,72,.92),rgba(9,17,32,.96))}
 @media(max-width:390px){.session-choice button{font-size:12px}}
-.session-workout{display:grid;gap:9px;margin:12px 0}.session-exercise{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#1b2b40dd,#101827ee);text-align:left}.session-exercise input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}.session-exercise strong{display:block;font-size:14px}.session-exercise small{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.45}.session-exercise.done{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,#101827)}.session-xp{font-size:clamp(34px,10vw,54px);font-weight:1000;color:var(--accent);text-shadow:0 0 22px rgba(var(--glow),.35);text-align:center;margin:8px 0}.session-rest{padding:10px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:12px;text-align:center}</style>
+.session-workout{display:grid;gap:9px;margin:12px 0}.session-exercise{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#1b2b40dd,#101827ee);text-align:left}.session-exercise input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}.session-exercise strong{display:block;font-size:14px}.session-exercise small{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.45}.session-exercise.done{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,#101827)}.session-xp{font-size:clamp(34px,10vw,54px);font-weight:1000;color:var(--accent);text-shadow:0 0 22px rgba(var(--glow),.35);text-align:center;margin:8px 0}.session-rest{padding:10px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:12px;text-align:center}
+.portrait-wrap{display:flex;align-items:center;gap:14px;margin:14px 0 4px}
+.portrait{width:72px;height:72px;border-radius:18px;border:2px solid color-mix(in srgb,var(--accent) 55%,#fff);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),transparent 55%),linear-gradient(145deg,#1a2740,#0b1220);display:grid;place-items:center;font-size:34px;box-shadow:0 0 22px rgba(var(--glow),.28),inset 0 0 18px rgba(var(--glow),.08);flex:0 0 auto;overflow:hidden;position:relative}
+.portrait .stage{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:1px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000;opacity:.9}
+.portrait-meta{min-width:0}.portrait-meta .title-line{font-size:12px;color:var(--accent);font-weight:800;margin-top:2px}
+.filter-bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.filter-bar button{padding:7px 11px;font-size:11px;border-radius:99px}.filter-bar button.active{outline:2px solid var(--accent);color:var(--accent)}
+.quest-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.quest-tags span{font-size:10px;padding:3px 7px;border-radius:99px;border:1px solid rgba(120,180,255,.28);background:rgba(72,137,220,.12);color:#c5e3ff}
+.quest-tags span.cat-cardio{border-color:rgba(255,140,90,.4);background:rgba(255,120,60,.12);color:#ffc9a8}
+.quest-tags span.cat-force{border-color:rgba(255,90,90,.35);background:rgba(220,60,60,.12);color:#ffb4b4}
+.quest-tags span.cat-mobilite{border-color:rgba(120,220,160,.35);background:rgba(60,180,120,.12);color:#b8f0d0}
+.quest-tags span.cat-recup{border-color:rgba(160,160,255,.35);background:rgba(100,100,220,.12);color:#c8c8ff}
+.session-exercise .quest-tags{margin-top:5px}
+.title-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.title-card{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.title-card.owned{border-color:var(--accent);box-shadow:0 0 14px rgba(var(--glow),.15)}
+.title-card.locked{opacity:.45;filter:grayscale(.6)}
+.title-card strong{display:block;margin:4px 0}
+.extreme-card{border:1px solid rgba(255,90,90,.35);background:linear-gradient(145deg,rgba(60,20,30,.5),rgba(20,12,18,.9))}
+.extreme-list{display:grid;gap:10px;margin-top:10px}
+.extreme-item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px;border:1px solid rgba(255,100,100,.28);border-radius:12px;background:rgba(40,12,18,.45)}
+.extreme-item strong{display:block;font-size:14px}
+.extreme-item small{display:block;color:var(--muted);font-size:11px;margin-top:3px;line-height:1.4}
+.extreme-item .xp{color:#ffb4b4;font-weight:900;font-size:13px;white-space:nowrap}
+.extreme-item button{margin-top:8px}
+.extreme-item.done{opacity:.65;border-color:var(--accent)}
+.extreme-item.combo{border-color:rgba(255,211,107,.45);background:linear-gradient(145deg,rgba(80,50,10,.35),rgba(30,18,8,.7))}
+
+
+</style>
 </head>
 <body><main>
 <header>
  <div class="row"><div class="kicker">HERO ASSOCIATION · MONSTER ASSOCIATION</div><span class="pill" id="factionPill">HÉROS</span></div>
- <div class="name" id="heroName">WYSZHARD</div><div class="sub" id="rankLine">CLASSE C · RANG 300</div>
+ <div class="portrait-wrap">
+ <div class="portrait" id="charPortrait">🦸<span class="stage" id="portraitStage">RECRUE</span></div>
+ <div class="portrait-meta">
+  <div class="name" id="heroName">WYSZHARD</div>
+  <div class="sub" id="rankLine">CLASSE C · RANG 300</div>
+  <div class="title-line" id="activeTitleLine">Titre : Recrue</div>
+ </div>
+</div>
  <div class="row" style="margin-top:20px"><span class="kicker">EXP TOTALE</span><strong id="xpTotal">0 XP</strong></div>
  <div class="bar"><div class="fill" id="xpBar"></div></div>
  <div class="row sub"><span id="levelLine">NIVEAU 1</span><span id="xpProgress">0 / 100 XP</span></div>
@@ -114,9 +151,27 @@ header:after{content:"";position:absolute;inset:-60% -30%;pointer-events:none;ba
  <button class="active" data-tab="missions">MISSIONS</button><button data-tab="dashboard">ÉVOLUTION</button><button data-tab="stats">STATS</button><button data-tab="profile">PROFIL</button><button data-tab="rank">CLASSEMENT</button><button data-tab="arena">BOSS</button><button data-tab="achievements">SUCCÈS</button><button data-tab="skills">TALENTS</button><button data-tab="legend">LÉGENDE</button><button data-tab="history">HISTORIQUE</button>
 </nav>
 <section id="missions">
+<div class="card extreme-card" id="extremeChallenge">
+  <div class="tag">DÉFIS EXTRÊMES · ONE PUNCH STYLE</div>
+  <h2 style="margin-top:6px">Défis absurdes</h2>
+  <p class="note">Quantités extrêmes, gros XP et titres uniques. <b>1 fois par défi et par jour</b>. Technique propre, séries autorisées. Arrête en cas de douleur.</p>
+  <div class="extreme-list" id="extremeList"></div>
+</div>
+
  <div class="row"><h2>Quêtes du jour</h2><span class="pill" id="todayCount">0 / 16</span></div>
- <div class="card"><div class="muted" style="font-size:12px;margin-bottom:5px" id="dateText"></div><div id="difficultyText" class="note"></div><div id="taskList"></div></div>
- <div class="card session-card">
+ <div class="card"><div class="muted" style="font-size:12px;margin-bottom:5px" id="dateText"></div><div id="difficultyText" class="note"></div><div class="filter-bar" id="filterBar">
+  <button type="button" data-filter="all" class="active">Tous</button>
+  <button type="button" data-filter="force">Force</button>
+  <button type="button" data-filter="cardio">Cardio</button>
+  <button type="button" data-filter="mobilite">Mobilité</button>
+  <button type="button" data-filter="recup">Récup</button>
+  <button type="button" data-filter="bras">Bras</button>
+  <button type="button" data-filter="jambes">Jambes</button>
+  <button type="button" data-filter="core">Core</button>
+</div>
+<div id="taskList"></div></div>
+ 
+<div class="card session-card">
   <div class="kicker">PROTOCOLE D’ENTRAÎNEMENT</div><h2 style="margin-top:7px">Choisis ta séance du jour</h2>
   <p class="note">Adapte l’effort à ton énergie, pas à la pression du classement.</p>
   <div class="session-choice"><button type="button" data-session="easy" class="selected">FACILE<br><small>+50 EXP</small></button><button type="button" data-session="medium">MOYENNE<br><small>+100 EXP</small></button><button type="button" data-session="hard">DIFFICILE<br><small>+175 EXP</small></button></div>
@@ -151,6 +206,7 @@ header:after{content:"";position:absolute;inset:-60% -30%;pointer-events:none;ba
 </section>
 <section id="profile" class="hidden">
  <div class="card"><h2>Identité</h2><label class="muted" for="nameInput">Nom du personnage</label><input id="nameInput" type="text" maxlength="24" value="Wyszhard"><button id="saveName">Enregistrer</button></div>
+ <div class="card" id="titlesCard"><h2>Titres débloqués</h2><p class="note">Les titres s'obtiennent par des exploits. Équipe-en un sur ton profil.</p><div class="title-grid" id="titlesGrid"></div></div>
  <div class="card"><h2>Choisir sa faction</h2><div class="choice"><button id="heroChoice" class="selected">⚔️ Héros</button><button id="demonChoice">👹 Démon</button></div><p class="note">Changer de faction ne supprime ni ton EXP, ni ton niveau, ni ton historique.</p></div>
  <div class="card"><h2>Progression</h2><p id="profilePower">Puissance : 1</p><p class="note">La puissance est un indice ludique calculé à partir de ton EXP, pas une mesure médicale ou physique réelle.</p></div>
 </section>
@@ -206,9 +262,9 @@ const $=id=>document.getElementById(id);
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 const weekKey=()=>{const d=new Date();const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));x.setUTCDate(x.getUTCDate()+4-(x.getUTCDay()||7));const y=new Date(Date.UTC(x.getUTCFullYear(),0,1));return x.getUTCFullYear()+'-S'+String(Math.ceil((((x-y)/86400000)+1)/7)).padStart(2,'0')};
 
-const defaults={name:'Wyszhard',faction:'hero',xp:0,level:1,day:today(),checked:[],specialDone:false,rankClass:0,rank:300,rankMissionCount:0,history:[],totalMissions:0,week:weekKey(),weeklyCount:0,weeklyClaimed:false,progress:{},timers:{},rivalTicks:0,bossClaimed:false,skillUnlocks:[],legendUnlocked:false,legendQuests:0,weeklyDays:[],weeklyTypes:{},weeklyRewardClaimed:false,month: new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0'),monthlyCount:0,monthlyDays:[],monthlyTypes:{},monthlyWeeks:[],monthlyRewardClaimed:false,stats:{push:0,squat:0,plank:0,walk:0}};
+const defaults={name:'Wyszhard',faction:'hero',xp:0,level:1,day:today(),checked:[],specialDone:false,rankClass:0,rank:300,rankMissionCount:0,history:[],totalMissions:0,week:weekKey(),weeklyCount:0,weeklyClaimed:false,progress:{},timers:{},rivalTicks:0,bossClaimed:false,skillUnlocks:[],legendUnlocked:false,legendQuests:0,weeklyDays:[],weeklyTypes:{},weeklyRewardClaimed:false,month: new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0'),monthlyCount:0,monthlyDays:[],monthlyTypes:{},monthlyWeeks:[],monthlyRewardClaimed:false,stats:{push:0,squat:0,plank:0,walk:0,abs:0,dips:0,pullups:0},unlockedTitles:[],activeTitle:'recrue',extremeDone:{}};
 let trainingSeconds=0,trainingRunning=false,trainingStarted=0;let s={...defaults};try{const v=JSON.parse(localStorage.getItem('wyszhard_longterm_v1')||'null');if(v)s={...defaults,...v}}catch(e){}
-s.progress=s.progress||{};s.timers=s.timers||{};s.skillUnlocks=s.skillUnlocks||[];s.rivalTicks=Number(s.rivalTicks||0);s.bossClaimed=!!s.bossClaimed;s.legendUnlocked=!!s.legendUnlocked;s.legendQuests=Math.max(0,Number(s.legendQuests||0));s.legendUnlocked=!!s.legendUnlocked;s.legendQuests=Math.max(0,Number(s.legendQuests||0));s.weeklyDays=s.weeklyDays||[];s.weeklyTypes=s.weeklyTypes||{};s.monthlyDays=s.monthlyDays||[];s.monthlyTypes=s.monthlyTypes||{};s.monthlyWeeks=s.monthlyWeeks||[];s.stats={push:0,squat:0,plank:0,walk:0,...(s.stats||{})};s.weeklyRewardClaimed=!!s.weeklyRewardClaimed;s.monthlyRewardClaimed=!!s.monthlyRewardClaimed;
+s.progress=s.progress||{};s.timers=s.timers||{};s.skillUnlocks=s.skillUnlocks||[];s.rivalTicks=Number(s.rivalTicks||0);s.bossClaimed=!!s.bossClaimed;s.legendUnlocked=!!s.legendUnlocked;s.legendQuests=Math.max(0,Number(s.legendQuests||0));s.legendUnlocked=!!s.legendUnlocked;s.legendQuests=Math.max(0,Number(s.legendQuests||0));s.weeklyDays=s.weeklyDays||[];s.weeklyTypes=s.weeklyTypes||{};s.monthlyDays=s.monthlyDays||[];s.monthlyTypes=s.monthlyTypes||{};s.monthlyWeeks=s.monthlyWeeks||[];s.stats={push:0,squat:0,plank:0,walk:0,abs:0,dips:0,pullups:0,...(s.stats||{})};s.weeklyRewardClaimed=!!s.weeklyRewardClaimed;s.monthlyRewardClaimed=!!s.monthlyRewardClaimed;s.unlockedTitles=s.unlockedTitles||[];s.activeTitle=s.activeTitle||'recrue';s.extremeDone=(s.extremeDone&&typeof s.extremeDone==='object')?s.extremeDone:{};
 function save(){try{localStorage.setItem('wyszhard_longterm_v1',JSON.stringify(s))}catch(e){}}
 function refreshDay(){if(s.day!==today()){s.day=today();s.checked=[];s.specialDone=false;s.progress={};s.timers={}}if(s.week!==weekKey()){s.week=weekKey();s.weeklyCount=0;s.weeklyClaimed=false;s.bossClaimed=false;s.weeklyDays=[];s.weeklyTypes={};s.weeklyRewardClaimed=false}const mk=new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0');if(s.month!==mk){s.month=mk;s.monthlyCount=0;s.monthlyDays=[];s.monthlyTypes={};s.monthlyWeeks=[];s.monthlyRewardClaimed=false}save()}
 function level(){return Math.min(1000,Math.floor(s.xp/100)+1)}
@@ -257,6 +313,75 @@ const demonNames=['LOUP','TIGRE','DÉMON','DRAGON','CÉLESTE','COSMIQUE','DIEU']
 const demonColors=['#aeb8c5','#ff982e','#ff394d','#ff4b32','#f4f7ff','#b56cff','#d9dce5'];
 function themeKey(){if(s.faction==='hero')return 'hero-'+className().toLowerCase();return 'demon-'+Math.max(0,demonNames.indexOf(threat()))}
 function setTheme(){document.body.dataset.theme=themeKey()}
+
+const titleDefs=[
+ {id:'recrue',name:'Recrue',desc:'Point de départ de tout héros.',check:()=>true},
+ {id:'roi-pompes',name:'Roi des Pompes',desc:'100 pompes en défi extrême.',check:()=>s.unlockedTitles.includes('roi-pompes')||(s.stats&&s.stats.push>=100)},
+ {id:'core-fer',name:'Core de Fer',desc:'100 abdos en défi extrême.',check:()=>s.unlockedTitles.includes('core-fer')},
+ {id:'bras-acier',name:'Bras d’Acier',desc:'50 dips en défi extrême.',check:()=>s.unlockedTitles.includes('bras-acier')},
+ {id:'jambes-heros',name:'Jambes de Héros',desc:'100 squats en défi extrême.',check:()=>s.unlockedTitles.includes('jambes-heros')},
+ {id:'pilier',name:'Pilier Immobile',desc:'5 min de gainage en défi extrême.',check:()=>s.unlockedTitles.includes('pilier')},
+ {id:'dos-monstre',name:'Dos du Monstre',desc:'30 tractions en défi extrême.',check:()=>s.unlockedTitles.includes('dos-monstre')},
+ {id:'disciple-saitama',name:'Disciple de Saitama',desc:'Combo 100 pompes + 100 abdos + 100 squats.',check:()=>s.unlockedTitles.includes('disciple-saitama')},
+ {id:'centurion',name:'Centurion',desc:'100 quêtes validées.',check:()=>s.totalMissions>=100},
+ {id:'inebranlable',name:'Inébranlable',desc:'50 quêtes validées.',check:()=>s.totalMissions>=50},
+ {id:'eveil',name:'Éveillé',desc:'Niveau 10 atteint.',check:()=>level()>=10},
+ {id:'elite',name:'Élite',desc:'Niveau 50 atteint.',check:()=>level()>=50},
+ {id:'classe-b',name:'Classe B',desc:'Promotion en classe B.',check:()=>s.rankClass>=1},
+ {id:'classe-s',name:'Classe S',desc:'Sommet de l\'Association des Héros.',check:()=>s.rankClass>=3},
+ {id:'fleau-dieu',name:'Fléau Dieu',desc:'Niveau de fléau Dieu (démons).',check:()=>s.faction==='demon'&&threat()==='DIEU'},
+ {id:'chasseur-boss',name:'Chasseur de Boss',desc:'Boss hebdomadaire vaincu.',check:()=>s.bossClaimed},
+ {id:'saitama-path',name:'Voie de Saitama',desc:'Record de 100 pompes enregistré.',check:()=> (s.stats&&s.stats.push>=100)},
+ {id:'garou-path',name:'Voie de Garou',desc:'Atteindre le fléau Dragon ou plus.',check:()=>s.faction==='demon'&&['DRAGON','CÉLESTE','COSMIQUE','DIEU'].includes(threat())}
+];
+function syncTitles(){
+ titleDefs.forEach(t=>{if(t.check()&&!s.unlockedTitles.includes(t.id))s.unlockedTitles.push(t.id)});
+ if(!s.unlockedTitles.includes('recrue'))s.unlockedTitles.unshift('recrue');
+ if(!s.unlockedTitles.includes(s.activeTitle))s.activeTitle='recrue';
+}
+function renderTitles(){
+ syncTitles();
+ const grid=$('titlesGrid');if(!grid)return;
+ grid.innerHTML=titleDefs.map(t=>{
+  const owned=s.unlockedTitles.includes(t.id)||t.check();
+  const equipped=s.activeTitle===t.id;
+  return `<div class="title-card ${owned?'owned':'locked'} ${equipped?'selected':''}"><strong>${t.name}</strong><small>${t.desc}</small>${owned?`<button data-title="${t.id}" ${equipped?'disabled':''}>${equipped?'Équipé ✓':'Équiper'}</button>`:'<small>Verrouillé</small>'}</div>`;
+ }).join('');
+ grid.querySelectorAll('[data-title]').forEach(b=>b.onclick=()=>{s.activeTitle=b.dataset.title;save();render()});
+ const active=titleDefs.find(t=>t.id===s.activeTitle);
+ if($('activeTitleLine'))$('activeTitleLine').textContent='Titre : '+(active?active.name:'Recrue');
+}
+function portraitData(){
+ if(s.faction==='hero'){
+  const stages=[
+   {cls:0,emoji:'🧑',label:'RECRUE',name:'Saitama (début)'},
+   {cls:1,emoji:'🥋',label:'CLASSE B',name:'Saitama (entraînement)'},
+   {cls:2,emoji:'🦸',label:'CLASSE A',name:'Saitama (héros)'},
+   {cls:3,emoji:'💥',label:'CLASSE S',name:'Saitama (limiteur)'}
+  ];
+  const st=stages[Math.min(3,s.rankClass||0)];
+  return st;
+ }
+ // Garou evolution by threat
+ const idx=Math.max(0,demonNames.indexOf(threat()));
+ const stages=[
+  {emoji:'🐺',label:'LOUP',name:'Garou (humain)'},
+  {emoji:'🐯',label:'TIGRE',name:'Garou (éveil)'},
+  {emoji:'👹',label:'DÉMON',name:'Garou (monstre)'},
+  {emoji:'🐉',label:'DRAGON',name:'Garou (dragon)'},
+  {emoji:'✨',label:'CÉLESTE',name:'Garou (céleste)'},
+  {emoji:'🌌',label:'COSMIQUE',name:'Garou (cosmique)'},
+  {emoji:'👁',label:'DIEU',name:'Garou (dieu)'}
+ ];
+ return stages[idx]||stages[0];
+}
+function renderPortrait(){
+ const p=portraitData();
+ const el=$('charPortrait');if(!el)return;
+ el.innerHTML=p.emoji+'<span class="stage" id="portraitStage">'+p.label+'</span>';
+ if($('portraitStage'))$('portraitStage').textContent=p.label;
+}
+
 function showUpgrade(kind,oldText,newText,accent,rgb,subtitle,delay=0){
  window.setTimeout(()=>{
   const overlay=$('upgradeOverlay'),card=$('upgradeCard');
@@ -332,9 +457,9 @@ function taskDone(t){return s.checked.includes(t.id)}
 function currentProgress(t){return Math.max(0,Math.min(t.target,Number(s.progress[t.id]||0)))}
 function completeTask(t){if(taskDone(t))return;s.progress[t.id]=t.target;s.checked.push(t.id);gain(t.xp,t.name,t.id)}
 function renderTask(t){
- const done=taskDone(t),val=currentProgress(t);let control='';
- if(t.kind==='count'||t.kind==='time'||t.kind==='check'){ control=''; }
- return `<div class="quest-card ${done?'done':''}"><div class="row"><strong>${t.name}</strong><b>+${t.xp} XP</b></div><small>${t.desc}</small><div class="quest-tools"><button class="primary" data-open-task="${t.id}" ${done?'disabled':''}>${t.kind==='time'?'Ouvrir le chrono':t.kind==='count'?'Ouvrir le compteur':'Ouvrir la mission'}</button>${done?'<span class="note">Quête terminée ✓</span>':''}</div></div>`;
+ const done=taskDone(t);
+ if(activeFilter!=='all' && !taskFilters(t).has(activeFilter)) return '';
+ return `<div class="quest-card ${done?'done':''}"><div class="row"><strong>${t.name}</strong><b>+${t.xp} XP</b></div><small>${t.desc}</small>${muscleTagHtml(t)}<div class="quest-tools"><button class="primary" data-open-task="${t.id}" ${done?'disabled':''}>${t.kind==='time'?'Ouvrir le chrono':t.kind==='count'?'Ouvrir le compteur':'Ouvrir la mission'}</button>${done?'<span class="note">Quête terminée ✓</span>':''}</div></div>`;
 }
 function handleTaskAction(action,id,inputValue){
  const t=tasks.find(x=>x.id===id);if(!t||taskDone(t))return;
@@ -353,20 +478,50 @@ function handleTaskAction(action,id,inputValue){
 let activeTaskId=null;
 function taskElapsed(t){const tm=s.timers[t.id]||{elapsed:0,running:false,startedAt:0};return Math.min(t.target,Math.floor((tm.elapsed||0)+(tm.running?(Date.now()-tm.startedAt)/1000:0)))}
 function taskMuscleList(t){
- const id=t.id.split('-')[0];
+ const id=String(t.id||t).split('-')[0];
  const map={
- push:['Pectoraux','Triceps','Épaules','Gainage'], 'push-variant':['Pectoraux','Triceps','Épaules'],
- legs:['Quadriceps','Fessiers','Jambes'], core:['Abdominaux','Gainage'],core2:['Abdominaux','Stabilisateurs'],
- walk:['Jambes','Cardio'],walk2:['Jambes','Cardio'],running:['Jambes','Fessiers','Cardio'],
- mob:['Mobilité générale'],shoulders:['Épaules','Haut du dos'],tech:['Épaules','Bras','Coordination'],
- strength:['Selon les mouvements'],arms:['Bras','Épaules'],pullups:['Dos','Biceps','Avant-bras'],
- 'pullups-sup':['Dos','Biceps','Avant-bras'],'pullups-assist':['Dos','Biceps'],
- 'pullups-row':['Dos','Biceps','Arrière des épaules'],rope:['Mollets','Jambes','Cardio'],
- dips:['Triceps','Pectoraux','Épaules'],'dips-assist':['Triceps','Pectoraux'],
- balance:['Jambes','Gainage'],stretch:['Mobilité générale']
+  push:['Pectoraux','Triceps','Épaules','Gainage'],'push-variant':['Pectoraux','Triceps','Épaules'],
+  legs:['Quadriceps','Fessiers','Jambes'],core:['Abdominaux','Gainage'],core2:['Abdominaux','Stabilisateurs'],
+  walk:['Jambes','Cardio'],walk2:['Jambes','Cardio'],running:['Jambes','Fessiers','Cardio'],
+  mob:['Mobilité générale'],shoulders:['Épaules','Haut du dos'],tech:['Épaules','Bras','Coordination'],
+  strength:['Selon les mouvements'],arms:['Bras','Épaules'],pullups:['Dos','Biceps','Avant-bras'],
+  'pullups-sup':['Dos','Biceps','Avant-bras'],'pullups-assist':['Dos','Biceps'],
+  'pullups-row':['Dos','Biceps','Arrière des épaules'],rope:['Mollets','Jambes','Cardio'],
+  dips:['Triceps','Pectoraux','Épaules'],'dips-assist':['Triceps','Pectoraux'],
+  balance:['Jambes','Gainage'],stretch:['Mobilité générale'],rest:['Récupération'],breath:['Récupération','Respiration']
  };
- return map[id]||['Récupération'];
+ return map[id]||['Général'];
 }
+function taskCategory(t){
+ const id=String(t.id||'').split('-')[0];
+ if(/walk|running|rope/i.test(id))return 'cardio';
+ if(/mob|stretch|shoulders|balance/i.test(id))return 'mobilite';
+ if(/rest|breath/i.test(id))return 'recup';
+ if(/push|legs|core|strength|arms|pull|dips|tech/i.test(id))return 'force';
+ return 'autre';
+}
+function taskFilters(t){
+ const muscles=taskMuscleList(t).map(m=>m.toLowerCase());
+ const cat=taskCategory(t);
+ const tags=new Set([cat]);
+ if(muscles.some(m=>/bras|biceps|triceps|avant-bras|pectoraux|épaules|dos/.test(m))||/push|arms|pull|dips|tech/i.test(t.id))tags.add('bras');
+ if(muscles.some(m=>/jambes|quadriceps|fessiers|mollets/.test(m))||/legs|walk|running|rope|balance/i.test(t.id))tags.add('jambes');
+ if(muscles.some(m=>/abdominaux|gainage|stabilisateurs/.test(m))||/core/i.test(t.id))tags.add('core');
+ if(cat==='cardio')tags.add('cardio');
+ if(cat==='mobilite')tags.add('mobilite');
+ if(cat==='recup')tags.add('recup');
+ if(cat==='force')tags.add('force');
+ return tags;
+}
+function muscleTagHtml(t){
+ const cat=taskCategory(t);
+ const catLabel={force:'Force',cardio:'Cardio',mobilite:'Mobilité',recup:'Récup',autre:'Autre'}[cat]||cat;
+ const catClass={force:'cat-force',cardio:'cat-cardio',mobilite:'cat-mobilite',recup:'cat-recup'}[cat]||'';
+ const muscles=taskMuscleList(t);
+ return `<div class="quest-tags"><span class="${catClass}">${catLabel}</span>${muscles.map(m=>`<span>${m}</span>`).join('')}</div>`;
+}
+let activeFilter='all';
+
 function openTask(id){
  const t=tasks.find(x=>x.id===id);if(!t||taskDone(t))return;activeTaskId=id;
  $('taskOverlay').classList.remove('hidden');$('taskTitle').textContent=t.name;$('taskDescription').textContent=t.desc;$('taskXp').textContent='+'+t.xp+' XP';
@@ -454,6 +609,7 @@ function render(){
 }
 
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['missions','dashboard','stats','profile','rank','arena','achievements','skills','legend','history'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));if(b.dataset.tab==='dashboard')renderDashboard()});
+document.querySelectorAll('#filterBar [data-filter]').forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;document.querySelectorAll('#filterBar [data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderTaskListOnly();});
 $('saveName').onclick=()=>{s.name=$('nameInput').value.trim().slice(0,24)||'Wyszhard';save();render()};
 $('heroChoice').onclick=()=>{s.faction='hero';save();render()};$('demonChoice').onclick=()=>{s.faction='demon';save();render()};
 $('specialButton').onclick=()=>{const finished=s.checked.filter(id=>tasks.some(t=>t.id===id)).length;if(finished<3||s.specialDone)return;const oldLevel=level(),oldThreat=threat();const xp=80+tierNow()*10;s.specialDone=true;s.xp+=xp;s.level=level();s.history.unshift({date:new Date().toLocaleString('fr-FR'),reason:'Épreuve quotidienne',xp});s.history=s.history.slice(0,200);save();render();animateLevel(oldLevel,s.level);const nextThreat=threat();if(s.faction==='demon'&&nextThreat!==oldThreat){const c=demonColor(nextThreat);showUpgrade('NOUVEAU NIVEAU DE FLÉAU',oldThreat,nextThreat,c[0],c[1],'ASSOCIATION DES MONSTRES',oldLevel<s.level?1900:0)}};
@@ -500,14 +656,24 @@ function makeSessionPlan(){
    ['Retour au calme','3 minutes','Marche lente et mobilité douce.']
   ]
  };
- return plans[selectedSession].map((x,i)=>({name:x[0],dose:x[1],desc:x[2],id:selectedSession+'-'+i}));
+ return plans[selectedSession].map((x,i)=>{
+  const name=x[0];
+  let mid='strength';
+  if(/marche|course|corde/i.test(name))mid='walk';
+  else if(/pompe/i.test(name))mid='push';
+  else if(/squat|assis/i.test(name))mid='legs';
+  else if(/gainage/i.test(name))mid='core';
+  else if(/mobilité|échauffement/i.test(name))mid='mob';
+  else if(/retour|calme|récup/i.test(name))mid='breath';
+  return {name,dose:x[1],desc:x[2],id:mid+'-session-'+i};
+ });
 }
 function renderSession(){
  document.querySelectorAll('[data-session]').forEach(b=>b.classList.toggle('selected',b.dataset.session===selectedSession));
  const plan=makeSessionPlan();
  const claimed=s.sessionDay===today();
  $('sessionPlan').innerHTML='<b>'+sessionNames[selectedSession]+' · niveau '+(s.level||1)+'</b><br>Une séance guidée, adaptée à ton niveau. Prends 60 à 90 secondes de repos entre les séries, davantage si nécessaire.';
- $('sessionWorkout').innerHTML='<div class="session-xp">+'+sessionRewards[selectedSession]+' EXP</div>'+plan.map((x,i)=>`<label class="session-exercise ${sessionChecks[i]?'done':''}"><input type="checkbox" data-session-check="${i}" ${sessionChecks[i]?'checked':''} ${claimed?'disabled':''}><span><strong>${i+1}. ${x.name} — ${x.dose}</strong><small>${x.desc}</small></span></label>`).join('')+'<div class="session-rest">Respecte les pauses. Si tu es malade, blessé ou ressens une douleur, arrête et choisis le repos.</div>';
+ $('sessionWorkout').innerHTML='<div class="session-xp">+'+sessionRewards[selectedSession]+' EXP</div>'+plan.map((x,i)=>`<label class="session-exercise ${sessionChecks[i]?'done':''}"><input type="checkbox" data-session-check="${i}" ${sessionChecks[i]?'checked':''} ${claimed?'disabled':''}><span><strong>${i+1}. ${x.name} — ${x.dose}</strong><small>${x.desc}</small>${muscleTagHtml(x)}</span></label>`).join('')+'<div class="session-rest">Respecte les pauses. Si tu es malade, blessé ou ressens une douleur, arrête et choisis le repos.</div>';
  document.querySelectorAll('[data-session-check]').forEach(el=>el.addEventListener('change',e=>{sessionChecks[Number(e.target.dataset.sessionCheck)]=e.target.checked;renderSession()}));
  const done=sessionChecks.filter(Boolean).length;
  $('sessionProgress').textContent=claimed?'Séance du jour déjà validée.':done+' / '+plan.length+' exercices terminés.';
@@ -525,6 +691,78 @@ $('sessionValidate').addEventListener('click',()=>{
 });
 render();
 renderSession();
+renderExtreme();
+
+const extremeChallenges=[
+ {id:'push100',name:'100 pompes',detail:'Comme Saitama. Séries autorisées, technique propre.',xp:1000,titleId:'roi-pompes',titleName:'Roi des Pompes',stat:'push',statVal:100,muscles:['Pectoraux','Triceps','Épaules']},
+ {id:'abs100',name:'100 abdos',detail:'Crunchs ou relevés de buste contrôlés. Pas de tirage sur le cou.',xp:1000,titleId:'core-fer',titleName:'Core de Fer',stat:'abs',statVal:100,muscles:['Abdominaux','Gainage']},
+ {id:'dips50',name:'50 dips',detail:'Sur barres parallèles ou chaise stable. Amplitude confortable.',xp:900,titleId:'bras-acier',titleName:'Bras d’Acier',stat:'dips',statVal:50,muscles:['Triceps','Pectoraux','Épaules']},
+ {id:'squat100',name:'100 squats',detail:'Amplitude confortable, genoux alignés. Pas de rebond.',xp:1000,titleId:'jambes-heros',titleName:'Jambes de Héros',stat:'squat',statVal:100,muscles:['Quadriceps','Fessiers']},
+ {id:'plank300',name:'Gainage 5 min',detail:'300 secondes cumulées. Pause/reprise OK si posture propre.',xp:800,titleId:'pilier',titleName:'Pilier Immobile',stat:'plank',statVal:300,muscles:['Abdominaux','Gainage']},
+ {id:'pull30',name:'30 tractions',detail:'Assistées ou australiennes acceptées. Dos engagé.',xp:1000,titleId:'dos-monstre',titleName:'Dos du Monstre',stat:'pullups',statVal:30,muscles:['Dos','Biceps']},
+ {id:'combo-saitama',name:'Combo Saitama',detail:'100 pompes + 100 abdos + 100 squats dans la même session.',xp:3000,titleId:'disciple-saitama',titleName:'Disciple de Saitama',stat:null,statVal:0,muscles:['Full body'],combo:true}
+];
+function extremeDoneToday(id){
+ const d=s.extremeDone||{};
+ return d[id]===today();
+}
+function completeExtreme(ch){
+ if(extremeDoneToday(ch.id))return;
+ if(!confirm('Confirmer : '+ch.name+' ?\\n'+ch.detail+'\\n\\n+'+ch.xp+' EXP · Titre « '+ch.titleName+' »'))return;
+ s.extremeDone=s.extremeDone||{};
+ s.extremeDone[ch.id]=today();
+ s.stats=s.stats||{};
+ if(ch.stat && (s.stats[ch.stat]||0)<ch.statVal)s.stats[ch.stat]=ch.statVal;
+ if(ch.combo){
+  if((s.stats.push||0)<100)s.stats.push=100;
+  if((s.stats.abs||0)<100)s.stats.abs=100;
+  if((s.stats.squat||0)<100)s.stats.squat=100;
+ }
+ if(!s.unlockedTitles.includes(ch.titleId))s.unlockedTitles.push(ch.titleId);
+ s.activeTitle=ch.titleId;
+ const old=level();
+ s.xp+=ch.xp;
+ s.level=level();
+ s.totalMissions++;
+ s.rankMissionCount++;
+ s.weeklyCount++;
+ s.monthlyCount=(s.monthlyCount||0)+1;
+ const day=today(),wk=weekKey();
+ if(!s.weeklyDays.includes(day))s.weeklyDays.push(day);
+ if(!s.monthlyDays.includes(day))s.monthlyDays.push(day);
+ s.weeklyTypes.strength=(s.weeklyTypes.strength||0)+1;
+ s.history.unshift({date:new Date().toLocaleString('fr-FR'),dateKey:today(),reason:'Défi extrême : '+ch.name,xp:ch.xp,type:'strength'});
+ s.history=s.history.slice(0,200);
+ save();render();renderExtreme();
+ showUpgrade('DÉFI EXTRÊME',ch.name.toUpperCase(),'+'+ch.xp+' EXP','#ff6b6b','255,100,100','TITRE : '+ch.titleName.toUpperCase());
+ animateLevel(old,level());
+}
+function renderExtreme(){
+ const list=$('extremeList');if(!list)return;
+ list.innerHTML=extremeChallenges.map(ch=>{
+  const done=extremeDoneToday(ch.id);
+  const tags=ch.muscles.map(m=>'<span>'+m+'</span>').join('');
+  return `<div class="extreme-item ${done?'done':''} ${ch.combo?'combo':''}">
+   <div>
+    <strong>${ch.name}</strong>
+    <small>${ch.detail}</small>
+    <div class="quest-tags" style="margin-top:6px"><span class="cat-force">Force</span>${tags}</div>
+    ${done?'<small style="color:var(--accent);margin-top:6px">Validé aujourd\'hui ✓</small>':''}
+   </div>
+   <div style="text-align:right">
+    <div class="xp">+${ch.xp} EXP</div>
+    <button type="button" class="primary" data-extreme="${ch.id}" ${done?'disabled':''}>${done?'Fait ✓':'Relever'}</button>
+   </div>
+  </div>`;
+ }).join('');
+ list.querySelectorAll('[data-extreme]').forEach(b=>{
+  b.onclick=()=>{
+   const ch=extremeChallenges.find(x=>x.id===b.dataset.extreme);
+   if(ch)completeExtreme(ch);
+  };
+ });
+}
+
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
