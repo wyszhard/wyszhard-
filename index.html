@@ -303,20 +303,73 @@ const $=id=>document.getElementById(id);
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 const weekKey=()=>{const d=new Date();const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));x.setUTCDate(x.getUTCDate()+4-(x.getUTCDay()||7));const y=new Date(Date.UTC(x.getUTCFullYear(),0,1));return x.getUTCFullYear()+'-S'+String(Math.ceil((((x-y)/86400000)+1)/7)).padStart(2,'0')};
 
-const defaults={name:'Wyszhard',faction:'hero',xp:0,level:1,day:today(),checked:[],specialDone:false,rankClass:0,rank:300,rankMissionCount:0,history:[],totalMissions:0,week:weekKey(),weeklyCount:0,weeklyClaimed:false,progress:{},timers:{},rivalTicks:0,bossClaimed:false,skillUnlocks:[],legendUnlocked:false,legendQuests:0,weeklyDays:[],weeklyTypes:{},weeklyRewardClaimed:false,month: new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0'),monthlyCount:0,monthlyDays:[],monthlyTypes:{},monthlyWeeks:[],monthlyRewardClaimed:false,stats:{push:0,squat:0,plank:0,walk:0,abs:0,dips:0,pullups:0},unlockedTitles:[],activeTitle:'recrue',extremeDone:{}};
+const defaults={name:'Wyszhard',faction:'hero',xp:0,level:1,day:today(),checked:[],specialDone:false,rankClass:0,rank:300,rankMissionCount:0,classStartXp:0,history:[],totalMissions:0,week:weekKey(),weeklyCount:0,weeklyClaimed:false,progress:{},timers:{},rivalTicks:0,bossClaimed:false,skillUnlocks:[],legendUnlocked:false,legendQuests:0,weeklyDays:[],weeklyTypes:{},weeklyRewardClaimed:false,month: new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0'),monthlyCount:0,monthlyDays:[],monthlyTypes:{},monthlyWeeks:[],monthlyRewardClaimed:false,stats:{push:0,squat:0,plank:0,walk:0,abs:0,dips:0,pullups:0},unlockedTitles:[],activeTitle:'recrue',extremeDone:{}};
 let trainingSeconds=0,trainingRunning=false,trainingStarted=0;let s={...defaults};try{const v=JSON.parse(localStorage.getItem('wyszhard_longterm_v1')||'null');if(v)s={...defaults,...v}}catch(e){}
-s.progress=s.progress||{};s.timers=s.timers||{};s.skillUnlocks=s.skillUnlocks||[];s.rivalTicks=Number(s.rivalTicks||0);s.bossClaimed=!!s.bossClaimed;s.legendUnlocked=!!s.legendUnlocked;s.legendQuests=Math.max(0,Number(s.legendQuests||0));s.legendUnlocked=!!s.legendUnlocked;s.legendQuests=Math.max(0,Number(s.legendQuests||0));s.weeklyDays=s.weeklyDays||[];s.weeklyTypes=s.weeklyTypes||{};s.monthlyDays=s.monthlyDays||[];s.monthlyTypes=s.monthlyTypes||{};s.monthlyWeeks=s.monthlyWeeks||[];s.stats={push:0,squat:0,plank:0,walk:0,abs:0,dips:0,pullups:0,...(s.stats||{})};s.weeklyRewardClaimed=!!s.weeklyRewardClaimed;s.monthlyRewardClaimed=!!s.monthlyRewardClaimed;s.unlockedTitles=s.unlockedTitles||[];s.activeTitle=s.activeTitle||'recrue';s.extremeDone=(s.extremeDone&&typeof s.extremeDone==='object')?s.extremeDone:{};
+s.progress=s.progress||{};s.timers=s.timers||{};s.skillUnlocks=s.skillUnlocks||[];s.rivalTicks=Number(s.rivalTicks||0);s.bossClaimed=!!s.bossClaimed;s.legendUnlocked=!!s.legendUnlocked;s.legendQuests=Math.max(0,Number(s.legendQuests||0));s.legendUnlocked=!!s.legendUnlocked;s.legendQuests=Math.max(0,Number(s.legendQuests||0));s.weeklyDays=s.weeklyDays||[];s.weeklyTypes=s.weeklyTypes||{};s.monthlyDays=s.monthlyDays||[];s.monthlyTypes=s.monthlyTypes||{};s.monthlyWeeks=s.monthlyWeeks||[];s.stats={push:0,squat:0,plank:0,walk:0,abs:0,dips:0,pullups:0,...(s.stats||{})};s.weeklyRewardClaimed=!!s.weeklyRewardClaimed;s.monthlyRewardClaimed=!!s.monthlyRewardClaimed;s.unlockedTitles=s.unlockedTitles||[];s.activeTitle=s.activeTitle||'recrue';s.classStartXp=Number(s.classStartXp||0);s.extremeDone=(s.extremeDone&&typeof s.extremeDone==='object')?s.extremeDone:{};
 function save(){try{localStorage.setItem('wyszhard_longterm_v1',JSON.stringify(s))}catch(e){}}
 function refreshDay(){if(s.day!==today()){s.day=today();s.checked=[];s.specialDone=false;s.progress={};s.timers={}}if(s.week!==weekKey()){s.week=weekKey();s.weeklyCount=0;s.weeklyClaimed=false;s.bossClaimed=false;s.weeklyDays=[];s.weeklyTypes={};s.weeklyRewardClaimed=false}const mk=new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0');if(s.month!==mk){s.month=mk;s.monthlyCount=0;s.monthlyDays=[];s.monthlyTypes={};s.monthlyWeeks=[];s.monthlyRewardClaimed=false}save()}
 function level(){return Math.min(1000,Math.floor(s.xp/100)+1)}
 function className(){return ['C','B','A','S'][Math.min(3,s.rankClass)]}
 function xpToNext(){return level()>=1000?100:s.xp%100}
-function rankRequirements(){return [18,28,42,60][Math.min(3,s.rankClass)]||60}
-function progress(){return Math.min(100,s.rankMissionCount/rankRequirements()*100)}
-function threat(){const thresholds=[0,500,1500,3500,7000,12000,20000];const names=['LOUP','TIGRE','DÉMON','DRAGON','CÉLESTE','COSMIQUE','DIEU'];let n=0;thresholds.forEach((v,i)=>{if(s.xp>=v)n=i});return names[n]}
-function atLegendGate(){return (s.faction==='hero'&&s.rankClass>=3&&s.rank<=1)||(s.faction==='demon'&&threat()==='DIEU')}
+/* Héros : places par EXP, classes par niveau mini */
+function heroClassInfo(){
+ return [
+  {name:'C',startRank:300,xpPerRank:90,promoteLevel:120,nextRank:200},
+  {name:'B',startRank:200,xpPerRank:180,promoteLevel:350,nextRank:100},
+  {name:'A',startRank:100,xpPerRank:450,promoteLevel:650,nextRank:15},
+  {name:'S',startRank:15,xpPerRank:2200,promoteLevel:900,nextRank:1}
+ ][Math.min(3,s.rankClass||0)];
+}
+function heroRankFromXp(){
+ const info=heroClassInfo();
+ const gained=Math.max(0,s.xp-(s.classStartXp||0));
+ const up=Math.floor(gained/info.xpPerRank);
+ return Math.max(1,info.startRank-up);
+}
+function rankXpProgress(){
+ const info=heroClassInfo();
+ const gained=Math.max(0,s.xp-(s.classStartXp||0));
+ const into=gained%info.xpPerRank;
+ if(heroRankFromXp()<=1){
+  const totalNeed=(info.startRank-1)*info.xpPerRank;
+  return {pct:100,text:'Rang 1 atteint · niveau '+level()+' / '+info.promoteLevel+' pour la promotion',need:0,into:0,per:info.xpPerRank};
+ }
+ return {pct:Math.min(100,into/info.xpPerRank*100),text:into+' / '+info.xpPerRank+' EXP vers le rang '+(heroRankFromXp()-1),need:info.xpPerRank-into,into,per:info.xpPerRank};
+}
+function rankRequirements(){return heroClassInfo().xpPerRank}
+function progress(){return rankXpProgress().pct}
+function syncHeroRank(){if(s.faction==='hero')s.rank=heroRankFromXp()}
+/* Démons : fléaux espacés jusqu'au niveau 1000 (~100k EXP) */
+/* Fin de classe S (rang 1) et fléau Dieu = même plafond EXP */
+function endgameXp(){
+ /* Entrée S au plus tôt ~niv 650 (64900 EXP) + 14 places × 2200 = 95700 */
+ const infoS={startRank:15,xpPerRank:2200};
+ const sEntryMin=64900;
+ return sEntryMin+(infoS.startRank-1)*infoS.xpPerRank;
+}
+function threatThresholds(){const end=endgameXp();return [0,5000,15000,32000,52000,72000,end]}
+function threat(){
+ const thresholds=threatThresholds();
+ const names=['LOUP','TIGRE','DÉMON','DRAGON','CÉLESTE','COSMIQUE','DIEU'];
+ let n=0;thresholds.forEach((v,i)=>{if(s.xp>=v)n=i});return names[n]
+}
+function threatProgress(){
+ const thresholds=threatThresholds();
+ const names=['LOUP','TIGRE','DÉMON','DRAGON','CÉLESTE','COSMIQUE','DIEU'];
+ const i=Math.max(0,names.indexOf(threat()));
+ if(i>=names.length-1)return {pct:100,text:'Fléau Dieu · équivalent fin de classe S (rang 1)'};
+ const cur=thresholds[i],next=thresholds[i+1];
+ const pct=Math.min(100,Math.max(0,(s.xp-cur)/(next-cur)*100));
+ return {pct,text:s.xp+' / '+next+' EXP · prochain fléau : '+names[i+1]};
+}
+function atLegendGate(){return (s.faction==='hero'&&s.rankClass>=3&&heroRankFromXp()<=1&&level()>=900)||(s.faction==='demon'&&threat()==='DIEU')}
+function canPromoteHero(){
+ if(s.faction!=='hero')return false;
+ const info=heroClassInfo();
+ return heroRankFromXp()<=1&&level()>=info.promoteLevel;
+}
 function legendTier(){return Math.min(10,Math.floor(s.legendQuests/25)+1)}
-function renderLegend(){if(atLegendGate()&&!s.legendUnlocked){s.legendUnlocked=true;save()}const unlocked=s.legendUnlocked;$('legendLocked').classList.toggle('hidden',unlocked);$('legendUnlocked').classList.toggle('hidden',!unlocked);$('legendMilestonesCard').classList.toggle('hidden',!unlocked);$('legendRequirement').textContent=s.faction==='hero'?'Condition : atteindre la classe S, rang 1.':'Condition : atteindre le fléau Dieu.';if(!unlocked)return;const tier=legendTier(),done=s.legendQuests%25;$('legendTier').textContent='LÉGENDE '+['I','II','III','IV','V','VI','VII','VIII','IX','X'][tier-1];$('legendSubtitle').textContent=tier===10?'Éveil ultime atteint. Ton parcours continue à ton rythme.':'Chaque étape récompense une progression durable.';$('legendBar').style.width=(tier===10?100:done/25*100)+'%';$('legendProgress').textContent=tier===10?'Palier maximal atteint · '+s.legendQuests+' quêtes légendaires.':done+' / 25 quêtes pour le prochain palier.';$('legendMilestone').textContent=tier+' / X';$('legendQuests').textContent=s.legendQuests;const names=['Premier éveil','Volonté d’acier','Discipline','Maîtrise','Persévérance','Détermination','Équilibre','Constance','Excellence','Légende ultime'];$('legendMilestones').innerHTML=names.map((n,i)=>`<div class="listrow"><span>${i+1<10?'0'+(i+1):i+1} · ${n}</span><strong>${tier>i?'✦ Débloqué':'Verrouillé'}</strong></div>`).join('')}
+function renderLegend(){if(atLegendGate()&&!s.legendUnlocked){s.legendUnlocked=true;save()}const unlocked=s.legendUnlocked;$('legendLocked').classList.toggle('hidden',unlocked);$('legendUnlocked').classList.toggle('hidden',!unlocked);$('legendMilestonesCard').classList.toggle('hidden',!unlocked);$('legendRequirement').textContent=s.faction==='hero'?'Condition : classe S, rang 1, niveau 900+.':'Condition : atteindre le fléau Dieu.';if(!unlocked)return;const tier=legendTier(),done=s.legendQuests%25;$('legendTier').textContent='LÉGENDE '+['I','II','III','IV','V','VI','VII','VIII','IX','X'][tier-1];$('legendSubtitle').textContent=tier===10?'Éveil ultime atteint. Ton parcours continue à ton rythme.':'Chaque étape récompense une progression durable.';$('legendBar').style.width=(tier===10?100:done/25*100)+'%';$('legendProgress').textContent=tier===10?'Palier maximal atteint · '+s.legendQuests+' quêtes légendaires.':done+' / 25 quêtes pour le prochain palier.';$('legendMilestone').textContent=tier+' / X';$('legendQuests').textContent=s.legendQuests;const names=['Premier éveil','Volonté d’acier','Discipline','Maîtrise','Persévérance','Détermination','Équilibre','Constance','Excellence','Légende ultime'];$('legendMilestones').innerHTML=names.map((n,i)=>`<div class="listrow"><span>${i+1<10?'0'+(i+1):i+1} · ${n}</span><strong>${tier>i?'✦ Débloqué':'Verrouillé'}</strong></div>`).join('')}
 function hash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function tierNow(){return Math.min(5,Math.floor((level()-1)/10)+(s.faction==='hero'?Math.floor(s.rankClass/2):Math.floor(['LOUP','TIGRE','DÉMON','DRAGON','CÉLESTE','COSMIQUE','DIEU'].indexOf(threat())/2)))}
 function dailyTasks(){
@@ -617,6 +670,7 @@ $('trainingStart').onclick=()=>{trainingRunning=true;trainingStarted=Date.now();
 function render(){
  refreshDay();s.level=level();tasks=dailyTasks();setTheme();
  $('heroName').textContent=s.name.toUpperCase();$('factionPill').textContent=s.faction==='hero'?'HÉROS':'DÉMON';
+ if(s.faction==='hero')syncHeroRank();
  $('rankLine').textContent=s.faction==='hero'?`CLASSE ${className()} · RANG ${s.rank}`:`FLÉAU ${threat()} · PUISSANCE ${s.xp+1}`;
  $('xpTotal').textContent=s.xp+' XP';$('xpBar').style.width=xpToNext()+'%';$('levelLine').textContent='NIVEAU '+s.level;$('xpProgress').textContent=s.level>=1000?'NIVEAU MAX':xpToNext()+' / 100 XP';
  $('levelStat').textContent=s.level;$('missionStat').textContent=s.totalMissions;$('powerStat').textContent=s.xp+1;
@@ -635,16 +689,20 @@ function render(){
  $('weeklyBar').style.width=Math.min(100,s.weeklyCount/weeklyGoal*100)+'%';$('weeklyProgress').textContent=s.weeklyCount+' / '+weeklyGoal+' quêtes validées';
  $('heroChoice').classList.toggle('selected',s.faction==='hero');$('demonChoice').classList.toggle('selected',s.faction==='demon');$('nameInput').value=s.name;$('profilePower').textContent='Puissance : '+(s.xp+1);
  if(s.faction==='hero'){
+  syncHeroRank();
+  const info=heroClassInfo();const rp=rankXpProgress();
   $('rankTitle').textContent='CLASSE '+className();$('rankPosition').textContent='Rang '+s.rank;$('rankStage').textContent='Étape '+(s.rankClass+1)+' / 4';
-  $('rankExplanation').textContent='Chaque place demande une longue série de quêtes ; les promotions de classe sont encore plus exigeantes.';
-  $('rankBar').style.width=progress()+'%';$('rankProgressText').textContent=s.rankMissionCount+' / '+rankRequirements()+' quêtes vers la prochaine place.';
-  $('promotionButton').disabled=s.rankMissionCount<rankRequirements();$('promotionButton').textContent=s.rank>1?'Prochaine place':'Épreuve de promotion';
+  $('rankExplanation').textContent='Les places montent avec l’EXP. Promotion de classe : rang 1 + niveau '+info.promoteLevel+' minimum.';
+  $('rankBar').style.width=rp.pct+'%';$('rankProgressText').textContent=rp.text;
+  if(s.rank>1){$('promotionButton').disabled=true;$('promotionButton').textContent='Place suivante auto (EXP)'}
+  else if(s.rankClass<3){$('promotionButton').disabled=!canPromoteHero();$('promotionButton').textContent=canPromoteHero()?'Épreuve de promotion · niv. '+info.promoteLevel:'Promotion · niv. '+level()+'/'+info.promoteLevel}
+  else {$('promotionButton').disabled=!canPromoteHero();$('promotionButton').textContent=canPromoteHero()?'Éveil Légende':'Légende · niv. '+level()+'/900'}
  }else{
   $('rankTitle').textContent='FLÉAU '+threat();$('rankPosition').textContent='Puissance '+(s.xp+1);$('rankStage').textContent='Sans plafond';
-  $('rankExplanation').textContent='Ton niveau de fléau évolue selon ta puissance accumulée.';$('rankBar').style.width=(s.xp%100)+'%';
-  $('rankProgressText').textContent='Niveau '+s.level+' · '+s.xp+' XP cumulés.';$('promotionButton').disabled=true;$('promotionButton').textContent='Progression continue';
+  $('rankExplanation').textContent='Les fléaux sont espacés jusqu’au niveau 1000. La progression est automatique avec l’EXP.';
+  const tp=threatProgress();$('rankBar').style.width=tp.pct+'%';$('rankProgressText').textContent=tp.text;$('promotionButton').disabled=true;$('promotionButton').textContent='Fléau auto (EXP)';
  }
- $('threats').innerHTML=[['Loup','0 XP'],['Tigre','500 XP'],['Démon','1 500 XP'],['Dragon','3 500 XP'],['Céleste','7 000 XP'],['Cosmique','12 000 XP'],['Dieu','20 000 XP']].map(x=>`<div class="listrow"><span>${x[0]}</span><span class="muted">${x[1]}</span></div>`).join('');
+ $('threats').innerHTML=[['Loup','0 XP'],['Tigre','5 000 XP'],['Démon','15 000 XP'],['Dragon','32 000 XP'],['Céleste','52 000 XP'],['Cosmique','72 000 XP'],['Dieu',endgameXp().toLocaleString('fr-FR')+' XP · = fin classe S']].map(x=>`<div class="listrow"><span>${x[0]}</span><span class="muted">${x[1]}</span></div>`).join('');
  renderPortrait();renderTitles();renderExtreme();renderRivals();renderAchievements();renderSkills();renderBoss();renderLegend();renderLongChallenges();renderStats();renderDashboard();
  $('historyList').innerHTML=s.history.length?s.history.map(h=>`<div class="listrow"><span>${h.reason}<small class="muted" style="display:block">${h.date}</small></span><b>+${h.xp} XP</b></div>`).join(''):'Aucune mission terminée.';
 }
@@ -654,7 +712,7 @@ document.querySelectorAll('#filterBar [data-filter]').forEach(b=>b.onclick=()=>{
 $('saveName').onclick=()=>{s.name=$('nameInput').value.trim().slice(0,24)||'Wyszhard';save();render()};
 $('heroChoice').onclick=()=>{s.faction='hero';save();render()};$('demonChoice').onclick=()=>{s.faction='demon';save();render()};
 $('specialButton').onclick=()=>{const finished=s.checked.filter(id=>tasks.some(t=>t.id===id)).length;if(finished<3||s.specialDone)return;const oldLevel=level(),oldThreat=threat();const xp=80+tierNow()*10;s.specialDone=true;s.xp+=xp;s.level=level();s.history.unshift({date:new Date().toLocaleString('fr-FR'),reason:'Épreuve quotidienne',xp});s.history=s.history.slice(0,200);save();render();animateLevel(oldLevel,s.level);const nextThreat=threat();if(s.faction==='demon'&&nextThreat!==oldThreat){const c=demonColor(nextThreat);showUpgrade('NOUVEAU NIVEAU DE FLÉAU',oldThreat,nextThreat,c[0],c[1],'ASSOCIATION DES MONSTRES',oldLevel<s.level?1900:0)}};
-$('promotionButton').onclick=()=>{if(s.faction!=='hero'||s.rankMissionCount<rankRequirements())return;if(s.rank>1){const oldRank=s.rank;s.rank=Math.max(1,s.rank-1);s.rankMissionCount=0;save();render();const c=heroColor(className());showUpgrade('NOUVELLE PLACE','RANG '+oldRank,'RANG '+s.rank,c[0],c[1],'CLASSE '+className())}else if(s.rankClass<3){const oldClass=className();const next=[['B',200],['A',100],['S',15]][s.rankClass];if(confirm('Épreuve de promotion : passer en classe '+next[0]+', rang '+next[1]+' ?')){s.rankClass++;s.rank=next[1];s.rankMissionCount=0;save();render();const c=heroColor(className());showUpgrade('PROMOTION DE CLASSE','CLASSE '+oldClass,'CLASSE '+className(),c[0],c[1],'NOUVELLE PLACE : '+s.rank)}}else {s.legendUnlocked=true;save();render();document.querySelector('nav button[data-tab=legend]').click();showUpgrade('ÉVEIL SUPRÊME','S-1','LÉGENDE I','#c6a7ff','167,139,250','LE MODE LÉGENDE EST DÉBLOQUÉ')}};
+$('promotionButton').onclick=()=>{if(s.faction!=='hero'||!canPromoteHero())return;syncHeroRank();if(s.rank>1)return;if(s.rankClass<3){const oldClass=className();const info=heroClassInfo();const next=[['B',200],['A',100],['S',15]][s.rankClass];if(confirm('Épreuve de promotion : classe '+next[0]+', rang '+next[1]+' ?\nNiveau requis : '+info.promoteLevel+' (actuel : '+level()+')')){s.rankClass++;s.rank=next[1];s.classStartXp=s.xp;s.rankMissionCount=0;save();render();const c=heroColor(className());showUpgrade('PROMOTION DE CLASSE','CLASSE '+oldClass,'CLASSE '+className(),c[0],c[1],'NOUVELLE PLACE : '+s.rank)}}else {s.legendUnlocked=true;save();render();document.querySelector('nav button[data-tab=legend]').click();showUpgrade('ÉVEIL SUPRÊME','S-1','LÉGENDE I','#c6a7ff','167,139,250','LE MODE LÉGENDE EST DÉBLOQUÉ')}};
 $('saveStats').onclick=()=>{const fields=[['push',200],['squat',200],['plank',600],['walk',240]];for(const [k,max] of fields){const v=Math.max(0,Math.min(max,Math.floor(Number($('stat'+({push:'Push',squat:'Squat',plank:'Plank',walk:'Walk'}[k])).value)||0)));s.stats[k]=v}save();renderStats();$('statsSaved').textContent='Records enregistrés.'};
 $('weeklyClaim').onclick=()=>{if(s.weeklyRewardClaimed)return;const w=s.weeklyTypes||{};if(!(s.weeklyCount>=12&&s.weeklyDays.length>=4&&(w.mobility||0)+(w.recovery||0)>=3&&(w.strength||0)+(w.technique||0)>=3))return;s.weeklyRewardClaimed=true;const old=level();s.xp+=150;s.history.unshift({date:new Date().toLocaleString('fr-FR'),reason:'Grand défi hebdomadaire',xp:150});s.history=s.history.slice(0,200);save();render();animateLevel(old,level())};
 $('monthlyClaim').onclick=()=>{if(s.monthlyRewardClaimed)return;const m=s.monthlyTypes||{};if(!(s.monthlyCount>=40&&s.monthlyDays.length>=12&&s.monthlyWeeks.length>=3&&(m.mobility||0)+(m.recovery||0)>=10&&(m.strength||0)+(m.technique||0)+(m.endurance||0)>=15))return;s.monthlyRewardClaimed=true;const old=level();s.xp+=500;s.history.unshift({date:new Date().toLocaleString('fr-FR'),reason:'Grand défi mensuel',xp:500});s.history=s.history.slice(0,200);save();render();animateLevel(old,level())};
