@@ -152,9 +152,9 @@ header:after{content:"";position:absolute;inset:-60% -30%;pointer-events:none;ba
 </nav>
 <section id="missions">
 <div class="card extreme-card" id="extremeChallenge">
-  <div class="tag">DÉFIS EXTRÊMES · ONE PUNCH STYLE</div>
-  <h2 style="margin-top:6px">Défis absurdes</h2>
-  <p class="note">Quantités extrêmes, gros XP et titres uniques. <b>1 fois par défi et par jour</b>. Technique propre, séries autorisées. Arrête en cas de douleur.</p>
+  <div class="tag">MISSIONS DE RANG SUPÉRIEUR</div>
+  <h2 style="margin-top:6px">Missions de rang supérieur</h2>
+  <p class="note">Missions exigeantes réservées aux rangs ambitieux. Gros XP et titres uniques. <b>1 fois par mission et par jour</b>. Technique propre, séries autorisées. Arrête en cas de douleur.</p>
   <div class="extreme-list" id="extremeList"></div>
 </div>
 
@@ -604,7 +604,7 @@ function render(){
   $('rankProgressText').textContent='Niveau '+s.level+' · '+s.xp+' XP cumulés.';$('promotionButton').disabled=true;$('promotionButton').textContent='Progression continue';
  }
  $('threats').innerHTML=[['Loup','0 XP'],['Tigre','500 XP'],['Démon','1 500 XP'],['Dragon','3 500 XP'],['Céleste','7 000 XP'],['Cosmique','12 000 XP'],['Dieu','20 000 XP']].map(x=>`<div class="listrow"><span>${x[0]}</span><span class="muted">${x[1]}</span></div>`).join('');
- renderRivals();renderAchievements();renderSkills();renderBoss();renderLegend();renderLongChallenges();renderStats();renderDashboard();
+ renderPortrait();renderTitles();renderExtreme();renderRivals();renderAchievements();renderSkills();renderBoss();renderLegend();renderLongChallenges();renderStats();renderDashboard();
  $('historyList').innerHTML=s.history.length?s.history.map(h=>`<div class="listrow"><span>${h.reason}<small class="muted" style="display:block">${h.date}</small></span><b>+${h.xp} XP</b></div>`).join(''):'Aucune mission terminée.';
 }
 
@@ -689,10 +689,6 @@ $('sessionValidate').addEventListener('click',()=>{
  save();render();renderSession();
  showUpgrade('SÉANCE TERMINÉE','ENTRAÎNEMENT','+'+xp+' EXP','#8bcaff','90,180,255','TOUS LES EXERCICES VALIDÉS');
 });
-render();
-renderSession();
-renderExtreme();
-
 const extremeChallenges=[
  {id:'push100',name:'100 pompes',detail:'Comme Saitama. Séries autorisées, technique propre.',xp:1000,titleId:'roi-pompes',titleName:'Roi des Pompes',stat:'push',statVal:100,muscles:['Pectoraux','Triceps','Épaules']},
  {id:'abs100',name:'100 abdos',detail:'Crunchs ou relevés de buste contrôlés. Pas de tirage sur le cou.',xp:1000,titleId:'core-fer',titleName:'Core de Fer',stat:'abs',statVal:100,muscles:['Abdominaux','Gainage']},
@@ -731,10 +727,10 @@ function completeExtreme(ch){
  if(!s.weeklyDays.includes(day))s.weeklyDays.push(day);
  if(!s.monthlyDays.includes(day))s.monthlyDays.push(day);
  s.weeklyTypes.strength=(s.weeklyTypes.strength||0)+1;
- s.history.unshift({date:new Date().toLocaleString('fr-FR'),dateKey:today(),reason:'Défi extrême : '+ch.name,xp:ch.xp,type:'strength'});
+ s.history.unshift({date:new Date().toLocaleString('fr-FR'),dateKey:today(),reason:'Mission de rang supérieur : '+ch.name,xp:ch.xp,type:'strength'});
  s.history=s.history.slice(0,200);
  save();render();renderExtreme();
- showUpgrade('DÉFI EXTRÊME',ch.name.toUpperCase(),'+'+ch.xp+' EXP','#ff6b6b','255,100,100','TITRE : '+ch.titleName.toUpperCase());
+ showUpgrade('RANG SUPÉRIEUR',ch.name.toUpperCase(),'+'+ch.xp+' EXP','#ff6b6b','255,100,100','TITRE : '+ch.titleName.toUpperCase());
  animateLevel(old,level());
 }
 function renderExtreme(){
@@ -747,11 +743,11 @@ function renderExtreme(){
     <strong>${ch.name}</strong>
     <small>${ch.detail}</small>
     <div class="quest-tags" style="margin-top:6px"><span class="cat-force">Force</span>${tags}</div>
-    ${done?'<small style="color:var(--accent);margin-top:6px">Validé aujourd\'hui ✓</small>':''}
+    ${done?'<small style="color:var(--accent);margin-top:6px">Mission validée aujourd\'hui ✓</small>':''}
    </div>
    <div style="text-align:right">
     <div class="xp">+${ch.xp} EXP</div>
-    <button type="button" class="primary" data-extreme="${ch.id}" ${done?'disabled':''}>${done?'Fait ✓':'Relever'}</button>
+    <button type="button" class="primary" data-extreme="${ch.id}" ${done?'disabled':''}>${done?'Faite ✓':'Accepter'}</button>
    </div>
   </div>`;
  }).join('');
@@ -762,6 +758,11 @@ function renderExtreme(){
   };
  });
 }
+
+
+render();
+renderSession();
+renderExtreme();
 
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
