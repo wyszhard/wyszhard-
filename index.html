@@ -77,6 +77,24 @@ nav button.active{border-color:var(--accent);color:var(--accent)}
 #taskBack{align-self:flex-start}
 @media(prefers-reduced-motion:no-preference){.task-screen{animation:taskIn .22s ease-out}@keyframes taskIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}}
 
+
+/* V12 — interface cinématique inspirée des interfaces de chasseurs */
+body{background-image:radial-gradient(ellipse at 15% 5%,rgba(38,120,255,.25),transparent 36%),radial-gradient(ellipse at 90% 18%,rgba(132,62,220,.24),transparent 38%),radial-gradient(ellipse at 50% 100%,rgba(0,200,220,.12),transparent 42%),linear-gradient(145deg,#030611 0%,#0b1426 48%,#050812 100%)}
+header{position:relative;overflow:hidden;background:linear-gradient(120deg,rgba(10,31,58,.97),rgba(35,22,63,.95));}
+header:after{content:"";position:absolute;inset:-60% -30%;pointer-events:none;background:linear-gradient(110deg,transparent 42%,rgba(140,200,255,.08) 49%,transparent 56%);transform:translateX(-35%);animation:headerSweep 9s ease-in-out infinite}
+@keyframes headerSweep{50%{transform:translateX(35%)}}
+.card,.stat,.quest-card{backdrop-filter:blur(16px);background:linear-gradient(145deg,rgba(19,34,58,.88),rgba(8,16,31,.94));border-color:rgba(110,170,255,.22)}
+.quest-card{transition:transform .18s,border-color .18s,box-shadow .18s}
+.quest-card:has(button:active),.quest-card:hover{border-color:rgba(115,190,255,.65);box-shadow:0 0 22px rgba(48,139,255,.15);transform:translateY(-1px)}
+.task-overlay{background:rgba(1,5,15,.94);backdrop-filter:blur(18px)}
+.task-screen{background:radial-gradient(ellipse at 50% 0%,rgba(36,117,220,.22),transparent 48%),linear-gradient(155deg,#111e35,#070d1a);border:1px solid rgba(115,183,255,.4);box-shadow:0 0 45px rgba(34,130,255,.18),inset 0 0 30px rgba(93,150,255,.05)}
+.task-screen-title{text-transform:uppercase;letter-spacing:1.5px;text-shadow:0 0 22px rgba(105,180,255,.38)}
+.task-xp-hero{font-size:clamp(42px,12vw,66px);font-weight:1000;line-height:1;color:#9bd6ff;text-align:center;text-shadow:0 0 28px rgba(70,160,255,.55);margin:18px 0 8px}
+.muscle-panel{border:1px solid rgba(112,177,255,.25);border-radius:14px;padding:13px;background:rgba(60,112,180,.09);margin:12px 0}
+.muscle-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.muscle-tags span{font-size:11px;border:1px solid rgba(120,180,255,.32);background:rgba(72,137,220,.13);padding:6px 9px;border-radius:99px;color:#c5e3ff}
+.session-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.session-choice button{padding:13px 5px;min-height:62px}.session-choice button.selected{outline:2px solid #8bcaff;box-shadow:0 0 22px rgba(74,157,255,.25)}
+.session-card{border:1px solid rgba(120,180,255,.3);background:linear-gradient(145deg,rgba(20,42,72,.92),rgba(9,17,32,.96))}
+@media(max-width:390px){.session-choice button{font-size:12px}}
 </style>
 </head>
 <body><main>
@@ -98,6 +116,14 @@ nav button.active{border-color:var(--accent);color:var(--accent)}
 <section id="missions">
  <div class="row"><h2>Quêtes du jour</h2><span class="pill" id="todayCount">0 / 16</span></div>
  <div class="card"><div class="muted" style="font-size:12px;margin-bottom:5px" id="dateText"></div><div id="difficultyText" class="note"></div><div id="taskList"></div></div>
+ <div class="card session-card">
+  <div class="kicker">PROTOCOLE D’ENTRAÎNEMENT</div><h2 style="margin-top:7px">Choisis ta séance du jour</h2>
+  <p class="note">Adapte l’effort à ton énergie, pas à la pression du classement.</p>
+  <div class="session-choice"><button type="button" data-session="easy" class="selected">FACILE<br><small>+50 EXP</small></button><button type="button" data-session="medium">MOYENNE<br><small>+100 EXP</small></button><button type="button" data-session="hard">DIFFICILE<br><small>+175 EXP</small></button></div>
+  <p id="sessionPlan" class="note" style="margin:12px 0">Récupération active, mobilité et activité douce.</p>
+  <button type="button" class="primary" id="sessionValidate" style="width:100%">Valider ma séance</button>
+  <p id="sessionStatus" class="note" style="margin-bottom:0">Une séance spéciale par jour. Le repos reste une option valable.</p>
+ </div>
  <div class="card"><h2>Épreuve spéciale</h2><p class="muted" id="specialInfo">Débloquée après les missions du jour.</p><button class="primary" id="specialButton" disabled>Valider l'épreuve</button></div>
  <div class="card"><h2>Quêtes hebdomadaires · Épreuve majeure</h2><p id="weeklyInfo" class="muted">Objectifs exigeants sur plusieurs jours.</p><div class="bar"><div class="fill" id="weeklyBar"></div></div><p id="weeklyProgress" class="note"></p><div id="weeklyDetails" class="note"></div><button class="primary" id="weeklyClaim" disabled>Récompense hebdomadaire</button></div>
  <div class="card"><h2>Quêtes mensuelles · Grand défi</h2><p id="monthlyInfo" class="muted">Un objectif de fond sur tout le mois.</p><div class="bar"><div class="fill" id="monthlyBar"></div></div><p id="monthlyProgress" class="note"></p><div id="monthlyDetails" class="note"></div><button class="primary" id="monthlyClaim" disabled>Récompense mensuelle</button></div>
@@ -158,6 +184,8 @@ nav button.active{border-color:var(--accent);color:var(--accent)}
   <div class="row"><button id="taskBack">← Retour</button><span class="pill" id="taskXp">MISSION</span></div>
   <div class="task-screen-title" id="taskTitle">Mission</div>
   <p class="note" id="taskDescription"></p>
+  <div class="task-xp-hero" id="taskXpBig">+20 XP</div>
+  <div class="muscle-panel"><strong>GROUPES MUSCULAIRES SOLLICITÉS</strong><div class="muscle-tags" id="taskMuscles"></div></div>
   <div class="task-big-time" id="taskBigTime">00:00</div>
   <div class="task-counter-row hidden" id="taskCounterRow"><button id="countMinus" aria-label="Retirer une répétition">−</button><div class="task-big-count" id="taskBigCount">0</div><button id="countPlus" aria-label="Ajouter une répétition">+</button></div>
   <div class="task-target" id="taskTarget"></div>
@@ -210,7 +238,16 @@ function dailyTasks(){
   {id:'arms',name:'Renforcement des bras léger',desc:'Mouvements faciles et contrôlés avec une charge confortable.',kind:'time',target:180,unit:'secondes',xp:20},
   {id:'breath',name:'Retour au calme',desc:'Respiration tranquille et récupération après l’activité.',kind:'time',target:120,unit:'secondes',xp:20},
   {id:'core2',name:'Stabilité du tronc',desc:'Exercice facile de stabilité, en gardant une posture confortable.',kind:'time',target:90,unit:'secondes',xp:20},
-  {id:'rest2',name:'Pause récupération',desc:'Une vraie pause : boire, se détendre et laisser le corps récupérer.',kind:'check',target:1,unit:'validation',xp:20}
+  {id:'rest2',name:'Pause récupération',desc:'Une vraie pause : boire, se détendre et laisser le corps récupérer.',kind:'check',target:1,unit:'validation',xp:20},
+  {id:'running',name:'Course à pied',desc:'Course facile à allure permettant encore de parler. Alterne course et marche si besoin.',kind:'time',target:360,unit:'secondes',xp:35},
+  {id:'pullups',name:'Tractions pronation',desc:'Tractions contrôlées uniquement sur une barre solidement installée. Garde une marge, sans forcer.',kind:'count',target:3,unit:'tractions',xp:35},
+  {id:'pullups-sup',name:'Tractions supination',desc:'Variante prise supination, seulement si le mouvement est confortable et maîtrisé.',kind:'count',target:3,unit:'tractions',xp:35},
+  {id:'pullups-assist',name:'Tractions assistées',desc:'Avec assistance adaptée et matériel stable ; mouvement contrôlé, sans douleur.',kind:'count',target:5,unit:'répétitions',xp:30},
+  {id:'rope',name:'Corde à sauter',desc:'Petites séquences faciles, avec pauses. Sol dégagé et chaussures adaptées.',kind:'time',target:120,unit:'secondes',xp:30},
+  {id:'dips',name:'Dips',desc:'Sur barres parallèles stables, amplitude confortable et épaules sans douleur. Ne cherche pas la profondeur.',kind:'count',target:3,unit:'dips',xp:35},
+  {id:'dips-assist',name:'Dips assistés',desc:'Variante assistée sur équipement adapté et stable ; garde le mouvement facile à contrôler.',kind:'count',target:5,unit:'répétitions',xp:30},
+  {id:'pullups-row',name:'Tractions australiennes',desc:'Tirage horizontal sous une barre basse conçue pour cet usage et parfaitement stable.',kind:'count',target:6,unit:'répétitions',xp:30},
+  {id:'push-variant',name:'Pompes inclinées ou genoux',desc:'Variante de pompes adaptée à ton niveau, en gardant le corps aligné.',kind:'count',target:8,unit:'répétitions',xp:25}
  ].map(t=>({...t,id:t.id+'-'+today()}));
 }
 let tasks=[];
@@ -313,9 +350,26 @@ function handleTaskAction(action,id,inputValue){
 
 let activeTaskId=null;
 function taskElapsed(t){const tm=s.timers[t.id]||{elapsed:0,running:false,startedAt:0};return Math.min(t.target,Math.floor((tm.elapsed||0)+(tm.running?(Date.now()-tm.startedAt)/1000:0)))}
+function taskMuscleList(t){
+ const id=t.id.split('-')[0];
+ const map={
+ push:['Pectoraux','Triceps','Épaules','Gainage'], 'push-variant':['Pectoraux','Triceps','Épaules'],
+ legs:['Quadriceps','Fessiers','Jambes'], core:['Abdominaux','Gainage'],core2:['Abdominaux','Stabilisateurs'],
+ walk:['Jambes','Cardio'],walk2:['Jambes','Cardio'],running:['Jambes','Fessiers','Cardio'],
+ mob:['Mobilité générale'],shoulders:['Épaules','Haut du dos'],tech:['Épaules','Bras','Coordination'],
+ strength:['Selon les mouvements'],arms:['Bras','Épaules'],pullups:['Dos','Biceps','Avant-bras'],
+ 'pullups-sup':['Dos','Biceps','Avant-bras'],'pullups-assist':['Dos','Biceps'],
+ 'pullups-row':['Dos','Biceps','Arrière des épaules'],rope:['Mollets','Jambes','Cardio'],
+ dips:['Triceps','Pectoraux','Épaules'],'dips-assist':['Triceps','Pectoraux'],
+ balance:['Jambes','Gainage'],stretch:['Mobilité générale']
+ };
+ return map[id]||['Récupération'];
+}
 function openTask(id){
  const t=tasks.find(x=>x.id===id);if(!t||taskDone(t))return;activeTaskId=id;
  $('taskOverlay').classList.remove('hidden');$('taskTitle').textContent=t.name;$('taskDescription').textContent=t.desc;$('taskXp').textContent='+'+t.xp+' XP';
+ $('taskXpBig').textContent='+'+t.xp+' EXP';
+ $('taskMuscles').innerHTML=taskMuscleList(t).map(m=>'<span>'+m+'</span>').join('');
  $('taskBigTime').classList.toggle('hidden',t.kind!=='time');$('taskCounterRow').classList.toggle('hidden',t.kind!=='count');
  $('timerActions').classList.toggle('hidden',t.kind!=='time');$('countActions').classList.toggle('hidden',t.kind!=='count');$('simpleActions').classList.toggle('hidden',t.kind!=='check');
  if(t.kind==='time'){$('taskTarget').textContent='Objectif : '+formatTime(t.target)+' · Le chrono compte uniquement le temps actif.';updateTaskScreen()}
@@ -410,7 +464,28 @@ $('exportButton').onclick=()=>{const blob=new Blob([JSON.stringify(s,null,2)],{t
 $('importButton').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text());if(typeof v.xp!=='number'||typeof v.name!=='string')throw 0;s={...defaults,...v};save();render();alert('Sauvegarde importée.')}catch{alert('Fichier invalide.')}};
 $('resetButton').onclick=()=>{if(confirm('Réinitialiser toute ta progression ? Exporte une sauvegarde avant si tu veux la conserver.')){s={...defaults};save();render()}};
+
+let selectedSession='easy';
+const sessionRewards={easy:50,medium:100,hard:175};
+const sessionPlans={easy:'Récupération active : mobilité douce, marche tranquille et retour au calme.',medium:'Séance équilibrée : renforcement général, technique et pauses régulières.',hard:'Séance plus exigeante mais maîtrisée : travail technique et renforcement adapté, sans aller à l’échec.'};
+function renderSession(){
+ document.querySelectorAll('[data-session]').forEach(b=>b.classList.toggle('selected',b.dataset.session===selectedSession));
+ $('sessionPlan').textContent=sessionPlans[selectedSession];
+ const claimed=s.sessionDay===today();
+ $('sessionValidate').disabled=claimed;
+ $('sessionValidate').textContent=claimed?'Séance du jour validée ✓':'Valider ma séance · +'+sessionRewards[selectedSession]+' EXP';
+ $('sessionStatus').textContent=claimed?'Récompense déjà obtenue aujourd’hui.':"Choisis selon ton état du jour. Une séance facile compte aussi.";
+}
+document.querySelectorAll('[data-session]').forEach(b=>b.addEventListener('click',()=>{selectedSession=b.dataset.session;renderSession()}));
+$('sessionValidate').addEventListener('click',()=>{
+ if(s.sessionDay===today())return;
+ s.sessionDay=today();const xp=sessionRewards[selectedSession];
+ gain(xp,'Séance '+({easy:'facile',medium:'moyenne',hard:'difficile'}[selectedSession]),'strength');
+ save();render();renderSession();
+ showUpgrade('SÉANCE VALIDÉE','ENTRAÎNEMENT','+'+xp+' EXP','#8bcaff','90,180,255','PROTOCOLE ACCOMPLI');
+});
 render();
+renderSession();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
