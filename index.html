@@ -125,6 +125,47 @@ header:after{content:"";position:absolute;inset:-60% -30%;pointer-events:none;ba
 .extreme-item.combo{border-color:rgba(255,211,107,.45);background:linear-gradient(145deg,rgba(80,50,10,.35),rgba(30,18,8,.7))}
 
 
+
+/* Boutons style jeu */
+button.primary,.btn.primary{
+ background:linear-gradient(180deg,#f0d078 0%,#c9a227 45%,#a67c1a 100%);
+ color:#1a1408;border:2px solid #ffe9a0;border-bottom-width:4px;
+ border-radius:12px;font-weight:900;letter-spacing:.3px;
+ text-shadow:0 1px 0 #fff6;box-shadow:0 4px 0 #5c4510,0 8px 18px #0006;
+}
+button.primary:active,.btn.primary:active{
+ transform:translateY(3px);box-shadow:0 1px 0 #5c4510,0 3px 8px #0005;border-bottom-width:2px
+}
+button.primary:disabled,.btn.primary:disabled{
+ opacity:.45;filter:grayscale(.35);box-shadow:none;border-bottom-width:2px;transform:none
+}
+/* Missions de rang supérieur — rouge jeu */
+.extreme-item button.primary,
+button.btn-hard,.btn-hard{
+ background:linear-gradient(180deg,#ff7a6e 0%,#e03428 42%,#a81812 100%)!important;
+ color:#fff!important;border:2px solid #ffb4ae!important;border-bottom-width:4px!important;
+ text-shadow:0 1px 2px #0008;box-shadow:0 4px 0 #5c0e0a,0 8px 18px #0006!important
+}
+.extreme-item button.primary:active,
+button.btn-hard:active,.btn-hard:active{
+ transform:translateY(3px);box-shadow:0 1px 0 #5c0e0a,0 3px 8px #0005!important;border-bottom-width:2px!important
+}
+.extreme-item button.primary:disabled{
+ background:linear-gradient(180deg,#6a4a48,#3a2828)!important;color:#cbb!important;
+ border-color:#5a4040!important;box-shadow:none!important
+}
+.extreme-item.combo button.primary{
+ background:linear-gradient(180deg,#ffe08a 0%,#e8a820 40%,#c45a12 100%)!important;
+ border-color:#ffe9b0!important;color:#1a1000!important;
+ text-shadow:0 1px 0 #fff8;box-shadow:0 4px 0 #6a3a08,0 8px 18px #0006!important
+}
+.quest-tools button.primary{
+ font-size:13px;padding:10px 14px;min-width:140px
+}
+.extreme-item button.primary{
+ font-size:12px;padding:9px 12px;min-width:96px;margin-top:8px
+}
+
 </style>
 </head>
 <body><main>
@@ -747,7 +788,7 @@ function renderExtreme(){
    </div>
    <div style="text-align:right">
     <div class="xp">+${ch.xp} EXP</div>
-    <button type="button" class="primary" data-extreme="${ch.id}" ${done?'disabled':''}>${done?'Faite ✓':'Accepter'}</button>
+    <button type="button" class="primary btn-hard" data-extreme="${ch.id}" ${done?'disabled':''}>${done?'Faite ✓':'⚔ Accepter'}</button>
    </div>
   </div>`;
  }).join('');
