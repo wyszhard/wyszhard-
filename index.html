@@ -253,7 +253,7 @@ button.btn-hard:active,.btn-hard:active{
 </section>
 <section id="rank" class="hidden">
  <div class="card"><h2 id="rankTitle">Classe C</h2><div class="row"><strong id="rankPosition">Rang 300</strong><span class="pill" id="rankStage">Promotion longue</span></div><p class="note" id="rankExplanation">Les rangs demandent des séries de missions et des épreuves de promotion.</p><div class="bar"><div class="fill" id="rankBar"></div></div><p class="note" id="rankProgressText"></p><button class="primary" id="promotionButton" disabled>Épreuve de promotion</button></div>
- <div class="card"><h2>Échelle des fléaux</h2><div id="threats"></div></div>
+ <div class="card"><h2>Échelle des fléaux</h2><p class="note">Seuils d’EXP jusqu’au niveau 1000. Dieu = même plafond que la fin de classe S (rang 1).</p><div id="threats"></div></div>
  <div class="card"><h2>Association des héros · Rivaux</h2><p class="note">Des personnages fictifs progressent automatiquement. Leurs scores sont simulés et ne représentent aucun vrai joueur.</p><div id="rivalList"></div></div>
 </section>
 <section id="arena" class="hidden">
@@ -702,7 +702,18 @@ function render(){
   $('rankExplanation').textContent='Les fléaux sont espacés jusqu’au niveau 1000. La progression est automatique avec l’EXP.';
   const tp=threatProgress();$('rankBar').style.width=tp.pct+'%';$('rankProgressText').textContent=tp.text;$('promotionButton').disabled=true;$('promotionButton').textContent='Fléau auto (EXP)';
  }
- $('threats').innerHTML=[['Loup','0 XP'],['Tigre','5 000 XP'],['Démon','15 000 XP'],['Dragon','32 000 XP'],['Céleste','52 000 XP'],['Cosmique','72 000 XP'],['Dieu',endgameXp().toLocaleString('fr-FR')+' XP · = fin classe S']].map(x=>`<div class="listrow"><span>${x[0]}</span><span class="muted">${x[1]}</span></div>`).join('');
+ (function(){
+  const names=['Loup','Tigre','Démon','Dragon','Céleste','Cosmique','Dieu'];
+  const th=threatThresholds();
+  const cur=threat();
+  $('threats').innerHTML=names.map((n,i)=>{
+    const xp=th[i];
+    const label=xp.toLocaleString('fr-FR')+' XP'+(i===names.length-1?' · = fin classe S (rang 1)':'');
+    const active=cur===n.toUpperCase().replace('É','É');
+    const isCurrent=['LOUP','TIGRE','DÉMON','DRAGON','CÉLESTE','COSMIQUE','DIEU'][i]===cur;
+    return `<div class="listrow" style="${isCurrent?'border-color:var(--accent);color:var(--accent)':''}"><span><strong>${n}</strong>${isCurrent?' · actuel':''}</span><span class="muted">${label}</span></div>`;
+  }).join('');
+ })();
  renderPortrait();renderTitles();renderExtreme();renderRivals();renderAchievements();renderSkills();renderBoss();renderLegend();renderLongChallenges();renderStats();renderDashboard();
  $('historyList').innerHTML=s.history.length?s.history.map(h=>`<div class="listrow"><span>${h.reason}<small class="muted" style="display:block">${h.date}</small></span><b>+${h.xp} XP</b></div>`).join(''):'Aucune mission terminée.';
 }
