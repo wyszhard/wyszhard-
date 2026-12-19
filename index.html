@@ -311,7 +311,29 @@ const defaults={name:'Wyszhard',faction:'hero',xp:0,level:1,levelCurveOffset:nul
 let trainingSeconds=0,trainingRunning=false,trainingStarted=0;let s={...defaults};try{const v=JSON.parse(localStorage.getItem('wyszhard_longterm_v1')||'null');if(v)s={...defaults,...v}}catch(e){}
 s.progress=s.progress||{};s.timers=s.timers||{};s.skillUnlocks=s.skillUnlocks||[];s.rivalTicks=Number(s.rivalTicks||0);s.bossClaimed=!!s.bossClaimed;s.legendUnlocked=!!s.legendUnlocked;s.legendQuests=Math.max(0,Number(s.legendQuests||0));s.legendUnlocked=!!s.legendUnlocked;s.legendQuests=Math.max(0,Number(s.legendQuests||0));s.weeklyDays=s.weeklyDays||[];s.weeklyTypes=s.weeklyTypes||{};s.monthlyDays=s.monthlyDays||[];s.monthlyTypes=s.monthlyTypes||{};s.monthlyWeeks=s.monthlyWeeks||[];s.stats={push:0,squat:0,plank:0,walk:0,abs:0,dips:0,pullups:0,...(s.stats||{})};s.weeklyRewardClaimed=!!s.weeklyRewardClaimed;s.monthlyRewardClaimed=!!s.monthlyRewardClaimed;s.unlockedTitles=s.unlockedTitles||[];s.activeTitle=s.activeTitle||'recrue';s.classStartXp=Number(s.classStartXp||0);s.extremeDone=(s.extremeDone&&typeof s.extremeDone==='object')?s.extremeDone:{};
 function save(){try{localStorage.setItem('wyszhard_longterm_v1',JSON.stringify(s))}catch(e){}}
-function refreshDay(){if(s.day!==today()){s.day=today();s.checked=[];s.specialDone=false;s.progress={};s.timers={}}if(s.week!==weekKey()){s.week=weekKey();s.weeklyCount=0;s.weeklyClaimed=false;s.bossClaimed=false;s.weeklyDays=[];s.weeklyTypes={};s.weeklyRewardClaimed=false}const mk=new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0');if(s.month!==mk){s.month=mk;s.monthlyCount=0;s.monthlyDays=[];s.monthlyTypes={};s.monthlyWeeks=[];s.monthlyRewardClaimed=false}save()}
+function refreshDay(){
+ if(s.day!==today()){s.day=today();s.checked=[];s.specialDone=false;s.progress={};s.timers={}}
+ const wk=weekKey();
+ if(s.week!==wk){s.week=wk;s.weeklyClaimed=false;s.bossClaimed=false;s.weeklyRewardClaimed=false}
+ // Reconstitue les compteurs hebdomadaires depuis l'historique des missions.
+ // Ainsi, un simple rechargement ou changement de journée ne peut plus effacer les validations.
+ const weekEntries=(s.history||[]).filter(h=>h&&h.dateKey&&weekKeyFromDateKey(h.dateKey)===wk);
+ s.weeklyCount=weekEntries.length;
+ s.weeklyDays=[...new Set(weekEntries.map(h=>h.dateKey))];
+ s.weeklyTypes={};
+ for(const h of weekEntries){const type=h.type||'other';s.weeklyTypes[type]=(s.weeklyTypes[type]||0)+1}
+ s.totalMissions=Math.max(Number(s.totalMissions||0),(s.history||[]).length);
+ const mk=new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0');
+ if(s.month!==mk){s.month=mk;s.monthlyCount=0;s.monthlyDays=[];s.monthlyTypes={};s.monthlyWeeks=[];s.monthlyRewardClaimed=false}
+ save()
+}
+function weekKeyFromDateKey(key){
+ const parts=String(key).split('-').map(Number);if(parts.length!==3||parts.some(n=>!Number.isFinite(n)))return '';
+ const d=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+ d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));
+ const y=new Date(Date.UTC(d.getUTCFullYear(),0,1));
+ return d.getUTCFullYear()+'-S'+String(Math.ceil((((d-y)/86400000)+1)/7)).padStart(2,'0')
+}
 function levelCost(lvl){return 100*Math.pow(1.05,Math.max(0,lvl-1))}
 function levelThreshold(lvl){const n=Math.max(1,Math.min(1000,lvl));return 100*(Math.pow(1.05,n-1)-1)/0.05}
 function ensureLevelCurve(){
