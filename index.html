@@ -170,6 +170,90 @@ button.btn-hard:active,.btn-hard:active{
  font-size:12px;padding:9px 12px;min-width:96px;margin-top:8px
 }
 
+
+/* ===== HERO SYSTEM V23 — SOLO LEVELING / SHADOW INTERFACE ===== */
+:root{
+ --bg:#05070d;--panel:#0b111c;--panel2:#101a29;--line:#1d3448;
+ --txt:#edf7ff;--muted:#8296aa;--gold:#70d9ff;--blue:#43c8ff;
+ --shadow-cyan:0 0 22px rgba(48,190,255,.13);
+}
+html{background:#05070d;scroll-behavior:smooth}
+body{
+ background:
+  radial-gradient(ellipse at 50% -18%,rgba(23,105,159,.22),transparent 48%),
+  radial-gradient(ellipse at 100% 35%,rgba(64,34,112,.13),transparent 38%),
+  linear-gradient(180deg,#05070d 0%,#080d16 52%,#04060b 100%);
+ background-attachment:fixed;color:var(--txt);letter-spacing:.1px
+}
+body:before{opacity:.13;background-size:150px 150px,230px 230px,290px 290px,350px 350px}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.11;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(100,190,255,.08) 4px,transparent 5px);mix-blend-mode:screen}
+main{max-width:760px;padding:13px 13px 48px;position:relative}
+header{
+ position:relative;isolation:isolate;overflow:hidden;padding:22px 19px 19px;margin:5px 0 13px;
+ border-radius:5px 22px 5px 22px;border:1px solid rgba(77,190,255,.42);
+ background:linear-gradient(125deg,rgba(9,24,39,.98),rgba(8,13,24,.97) 55%,rgba(20,14,39,.96));
+ box-shadow:0 0 0 1px rgba(66,178,255,.08),0 18px 48px #000b,0 0 34px rgba(37,161,231,.12),inset 0 0 34px rgba(44,149,220,.07)
+}
+header:before{content:"SYSTEM ONLINE";position:absolute;right:15px;top:13px;font-size:8px;letter-spacing:2px;color:#65d5ff;opacity:.7;font-weight:900}
+header:after{content:"";position:absolute;z-index:-1;width:230px;height:230px;right:-110px;bottom:-150px;border:1px solid rgba(80,198,255,.25);border-radius:50%;box-shadow:0 0 0 18px rgba(65,171,231,.025),0 0 0 38px rgba(65,171,231,.02),0 0 55px rgba(44,164,255,.15)}
+.kicker{font-size:9px;letter-spacing:2.6px;color:#73cfff;font-weight:900;text-transform:uppercase}
+.name{font-size:clamp(28px,8vw,38px);font-weight:1000;letter-spacing:3px;margin:5px 0;color:#f4fbff;text-shadow:0 0 18px rgba(65,190,255,.28)}
+.sub{color:#9cb5ca;font-size:12px;letter-spacing:1px}
+.title-line{color:#70d9ff;font-size:11px;letter-spacing:1px;margin-top:5px}
+.pill{background:rgba(41,144,199,.1);border:1px solid rgba(87,193,255,.35);color:#9ce3ff;border-radius:3px;padding:5px 9px;font-size:9px;letter-spacing:1.5px;font-weight:900}
+.portrait-wrap{display:flex;align-items:center;gap:15px;margin-top:12px}
+.portrait{width:90px;height:90px;flex:0 0 90px;border:1px solid rgba(96,203,255,.5);border-radius:4px 17px 4px 17px;background:linear-gradient(145deg,#102b40,#0a101d 70%);box-shadow:0 0 22px rgba(46,174,255,.18),inset 0 0 22px rgba(55,172,255,.12);overflow:hidden}
+.portrait img,.hero-portrait-img{width:100%;height:100%;object-fit:cover}
+.portrait .stage,.stage{background:rgba(4,10,18,.9);color:#83dcff;font-size:8px;letter-spacing:1.5px}
+.bar{height:8px;background:#111d2a;border:1px solid #1e3a50;border-radius:2px;margin:9px 0;overflow:hidden}
+.fill{background:linear-gradient(90deg,#176fa9,#44caff,#b5f2ff);box-shadow:0 0 12px rgba(66,196,255,.55);border-radius:1px}
+.stats{gap:8px;margin:0 0 13px}
+.stat,.card{
+ background:linear-gradient(145deg,rgba(12,23,37,.97),rgba(7,13,23,.98));
+ border:1px solid rgba(75,151,194,.22);border-radius:4px 15px 4px 15px;
+ box-shadow:0 10px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(150,218,255,.045);backdrop-filter:blur(16px)
+}
+.stat{padding:12px 11px;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;left:0;top:0;width:2px;height:100%;background:var(--accent,#43c8ff);box-shadow:0 0 12px var(--accent,#43c8ff)}
+.stat small{font-size:9px;letter-spacing:1.5px;color:#7e9ab0;font-weight:850}
+.stat strong{font-size:clamp(20px,6vw,27px);color:#eaf8ff;text-shadow:0 0 12px rgba(60,186,255,.18)}
+nav{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;border:1px solid rgba(70,150,194,.2);background:rgba(5,11,19,.9);padding:5px;margin:0 0 15px;border-radius:4px 13px 4px 13px;position:sticky;top:4px;z-index:20;backdrop-filter:blur(18px)}
+nav::-webkit-scrollbar{display:none}
+nav button{background:transparent;color:#71899e;border:1px solid transparent;border-radius:3px;padding:10px 11px;font-size:9px;letter-spacing:1.2px;font-weight:900}
+nav button.active{color:#a7eaff;background:linear-gradient(180deg,rgba(39,155,214,.18),rgba(21,83,123,.1));border:1px solid rgba(78,191,255,.35);box-shadow:inset 0 -2px #4ccaff,0 0 15px rgba(47,166,224,.1)}
+h2{font-size:15px;letter-spacing:1px;text-transform:uppercase;color:#e5f5ff;margin:3px 0 12px}
+.card{padding:15px;margin-bottom:12px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;top:0;left:0;width:32px;height:1px;background:#5bd1ff;box-shadow:0 0 10px #43c8ff}
+.card .tag{font-size:9px;letter-spacing:2px;color:#63cfff;font-weight:900}
+.muted,.note{color:#8198ad;line-height:1.55}
+button,.btn{background:linear-gradient(145deg,#13263a,#0b1421);border:1px solid rgba(86,166,210,.32);border-radius:4px 10px 4px 10px;color:#d9efff;padding:11px 13px;font-size:12px;letter-spacing:.25px;box-shadow:0 4px 14px #0005,inset 0 1px 0 #b9eaff0b}
+button:active,.btn:active{transform:translateY(1px);filter:brightness(1.25)}
+button:disabled{opacity:.36;filter:saturate(.4)}
+button.primary,.btn.primary{background:linear-gradient(135deg,#39b9f1,#1678b6 58%,#10517e);color:#04111c;border:1px solid #8ce2ff;border-radius:4px 12px 4px 12px;font-weight:1000;letter-spacing:.8px;text-shadow:0 1px #ffffff55;box-shadow:0 0 18px rgba(46,174,238,.2),0 4px 0 #083957}
+button.primary:active,.btn.primary:active{box-shadow:0 1px 0 #083957;transform:translateY(3px)}
+.choice button.selected,.session-choice button.selected{outline:1px solid #62d3ff;color:#b5edff;background:rgba(30,132,187,.2);box-shadow:0 0 16px rgba(58,180,240,.15)}
+input[type=text],input[type=number],select,textarea{background:#081321!important;color:#e5f6ff!important;border:1px solid #23445c!important;border-radius:4px!important}
+.task{border-color:rgba(88,157,195,.17)}.task b,.quest-card b{color:#6dd5ff}
+.quest-card{background:linear-gradient(135deg,rgba(14,29,45,.98),rgba(7,14,24,.98));border:1px solid rgba(67,167,220,.25);border-radius:4px 13px 4px 13px;box-shadow:0 8px 20px #0004}
+.quest-card.done{border-color:rgba(88,214,164,.35);opacity:.7}
+.quest-card input[type=checkbox]{accent-color:#42c7ff}
+.extreme-card{background:linear-gradient(145deg,rgba(26,12,25,.96),rgba(9,12,23,.98));border-color:rgba(182,76,133,.38)}
+.extreme-item{background:rgba(26,12,25,.5);border-color:rgba(182,76,133,.28);border-radius:4px 12px 4px 12px}
+.extreme-item .xp{color:#ff9bcf}
+.extreme-item button.primary,button.btn-hard,.btn-hard{background:linear-gradient(135deg,#b73573,#651b4d)!important;border:1px solid #f08cbd!important;color:#fff!important;box-shadow:0 0 16px rgba(220,65,145,.18),0 4px 0 #3c1230!important}
+.filter-bar{display:flex;gap:6px;overflow-x:auto;padding:3px 0 10px;scrollbar-width:none}
+.filter-bar button{font-size:9px;padding:8px 10px;white-space:nowrap;letter-spacing:.8px}
+.filter-bar button.active{border-color:#5acbff;color:#9be5ff;background:rgba(33,143,194,.15)}
+.session-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.session-choice button{font-size:10px;padding:12px 5px}
+.session-choice small{color:#78cfff}
+.listrow{border-color:rgba(88,157,195,.17)}
+footer{color:#617b91}
+.upgrade-overlay{background:rgba(1,4,10,.94);backdrop-filter:blur(14px)}
+.upgrade-card{border-radius:4px 22px 4px 22px;background:radial-gradient(ellipse at 50% 35%,rgba(var(--upgrade-rgb),.16),transparent 58%),linear-gradient(145deg,#0d1b2b,#03070d 78%)}
+@media(max-width:430px){main{padding:9px 9px 34px}.stats{gap:6px}.stat{padding:10px 8px}.stat strong{font-size:21px}.portrait{width:76px;height:76px;flex-basis:76px}.card{padding:13px}nav button{padding:9px 9px;font-size:8px}}
+@media(prefers-reduced-motion:no-preference){.card,.stat,.quest-card,button{transition:background .2s,border-color .2s,box-shadow .2s,transform .15s}.card:hover,.quest-card:hover{border-color:rgba(82,194,255,.38);box-shadow:0 12px 30px #0006,0 0 17px rgba(47,166,224,.07)}}
+
 </style>
 </head>
 <body><main>
@@ -766,9 +850,30 @@ $('trainingStart').onclick=()=>{trainingRunning=true;trainingStarted=Date.now();
 
 function promotionTasks(){
  const all=[
-  [['Mobilité','5 minutes de mobilité douce.'],['Jambes','2 séries de 8 squats contrôlés.'],['Pompes adaptées','2 séries de 5 pompes au mur ou sur les genoux.'],['Gainage','2 fois 15 secondes, en respirant normalement.']],
-  [['Mobilité','5 minutes de mobilité douce.'],['Jambes','2 séries de 10 squats contrôlés.'],['Pompes adaptées','2 séries de 6 répétitions propres.'],['Gainage','2 fois 20 secondes, sans bloquer la respiration.']],
-  [['Mobilité','5 minutes de mobilité douce.'],['Jambes','2 séries de 12 squats contrôlés.'],['Pompes adaptées','2 séries de 8 répétitions propres, variante adaptée si besoin.'],['Gainage','2 fois 25 secondes, posture stable.']]
+  [
+   ['Mobilité complète','8 minutes : épaules, hanches, chevilles et poignets.'],
+   ['Jambes','4 séries de 15 squats contrôlés, amplitude confortable.'],
+   ['Haut du corps','3 séries de 12 pompes adaptées : mur, incliné ou genoux selon ta maîtrise.'],
+   ['Stabilité','3 séries de 12 fentes arrière par jambe, lentement et avec appui si besoin.'],
+   ['Gainage','3 fois 30 secondes, respiration régulière.'],
+   ['Endurance','20 minutes de marche active à une allure où tu peux encore parler.']
+  ],
+  [
+   ['Mobilité complète','8 minutes de mobilité générale.'],
+   ['Jambes','4 séries de 18 squats contrôlés.'],
+   ['Haut du corps','4 séries de 12 pompes propres, variante adaptée si nécessaire.'],
+   ['Stabilité','3 séries de 15 fentes arrière par jambe, sans précipitation.'],
+   ['Gainage','3 fois 40 secondes, posture stable et respiration normale.'],
+   ['Endurance','23 minutes de marche active à allure régulière.']
+  ],
+  [
+   ['Mobilité complète','10 minutes de mobilité générale.'],
+   ['Jambes','4 séries de 20 squats contrôlés.'],
+   ['Haut du corps','4 séries de 15 pompes propres, variante adaptée si nécessaire.'],
+   ['Stabilité','4 séries de 15 fentes arrière par jambe, mouvement maîtrisé.'],
+   ['Gainage','3 fois 50 secondes, sans cambrer ni bloquer la respiration.'],
+   ['Endurance','25 minutes de marche active à allure régulière.']
+  ]
  ];
  return all[Math.min(2,Math.max(0,Number(s.rankClass)||0))];
 }
@@ -780,7 +885,7 @@ function renderPromotionChallenge(){
  if(!eligible)return;
  const target=[['B',200],['A',100],['S',15]][s.rankClass];
  $('promotionChallengeTitle').textContent='Épreuve : passage en '+target[0]+'-'+target[1];
- $('promotionChallengeIntro').textContent='Tu peux répartir cette épreuve sur plusieurs jours. Fais des pauses de 60 à 90 secondes entre les séries. La qualité compte plus que la vitesse ; arrête si tu ressens une douleur ou un malaise.';
+ $('promotionChallengeIntro').textContent='Épreuve renforcée : 6 missions avec davantage de répétitions. Répartis-les sur plusieurs jours et évite deux journées de renforcement à la suite. Prends 60 à 120 secondes de pause entre les séries. Garde 2 ou 3 répétitions en réserve : aucune série à l’échec. La technique prime ; arrête en cas de douleur ou de malaise.';
  if(s.promotionCheckClass!==s.rankClass){s.promotionChecks=[];s.promotionCheckClass=s.rankClass;save()}
  const tasks=promotionTasks();
  $('promotionTaskList').innerHTML=tasks.map((t,i)=>'<label class="listrow" style="display:flex;gap:10px;align-items:flex-start;padding:10px 0"><input type="checkbox" data-promotion-task="'+i+'" '+(s.promotionChecks.includes(i)?'checked':'')+' style="width:20px;height:20px"><span><strong>'+t[0]+'</strong><br><small class="note">'+t[1]+'</small></span></label>').join('');
