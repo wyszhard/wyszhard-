@@ -265,9 +265,47 @@ footer{color:#617b91}
 
 .hunter-hero-card{background:radial-gradient(circle at 85% 20%,#2563eb44,transparent 38%),linear-gradient(145deg,#111d32,#090e1b);border:1px solid #4779b966}.hunter-kicker{font-size:10px;letter-spacing:2px;color:#8fcaff;font-weight:900}.hunter-avatar-base{font-size:66px;filter:drop-shadow(0 0 12px #6dbaff88)}.hunter-avatar-item{position:absolute;font-style:normal;font-size:19px;background:#0b1524;border:1px solid #78c5ff88;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;box-shadow:0 0 12px #2c8fff55}.hunter-avatar-item-0{right:5px;bottom:8px}.hunter-avatar-item-1{left:5px;bottom:8px}.hunter-avatar-item-2{right:4px;top:5px}.hunter-avatar{position:relative}.hunter-avatar-row{display:flex;align-items:center;gap:18px;padding:20px 0}.hunter-avatar{width:104px;height:120px;border-radius:18px;display:grid;place-items:center;font-size:66px;background:linear-gradient(145deg,#233b5c,#101827);border:1px solid #73baff66;box-shadow:0 0 30px #3289ff22}.hunter-name{font-size:23px;font-weight:950;letter-spacing:2px}.hunter-title{color:#eac66c;font-size:11px;font-weight:900;letter-spacing:2px;margin-top:5px}.hunter-class{color:#9bcfff;font-size:12px;margin-top:4px}.hunter-wallet{display:flex;justify-content:space-between;border-top:1px solid #ffffff20;padding-top:12px;color:#eac66c}.class-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.class-choice{padding:12px 5px;text-align:center;border:1px solid var(--line);border-radius:12px;background:#101a2a}.class-choice strong{display:block;font-size:12px;margin-top:5px}.class-choice.selected{border-color:#72baff;box-shadow:0 0 15px #3289ff33}.hunter-stat{display:grid;grid-template-columns:1fr auto auto;gap:9px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.hunter-stat:last-child{border:0}.hunter-stat small{display:block;color:var(--muted)}.hunter-stat button{padding:7px 12px}.equipment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.equipment-slot,.hunter-item{background:#111b2b;border:1px solid #33445d;border-radius:12px;padding:11px;min-width:0}.equipment-slot .slot-icon{font-size:25px}.equipment-slot strong,.hunter-item strong{display:block;font-size:12px;margin:5px 0}.hunter-item{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}.hunter-item button{padding:7px 9px;font-size:11px}.item-rarity{font-size:10px;font-weight:900;letter-spacing:1px}.rarity-unique{color:#76e4ff}.rarity-legendary{color:#ffd36b}.hunter-feature{padding:12px;border:1px solid #4a77a955;border-radius:12px;background:#0c1728}.hunter-feature strong{color:#c6e4ff}.hunter-mini{font-size:12px;color:var(--muted);line-height:1.5}.hunter-boss-drop{border:1px solid #7dd3fc66;background:linear-gradient(130deg,#10263d,#15132b);padding:13px;border-radius:13px;margin:8px 0}.hunter-boss-drop button{margin-top:8px}.hunter-badge{display:inline-block;padding:4px 8px;border:1px solid #607c9d;border-radius:99px;font-size:10px;color:#bddcff}@media(max-width:420px){.class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hunter-avatar{width:82px;height:100px}}
 
+
+/* Menu latéral compact inspiré de la navigation ChatGPT */
+.app-topbar{display:flex;align-items:center;gap:13px;max-width:680px;margin:10px auto 0;padding:0 15px}
+.menu-open{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#202632;border:1px solid #ffffff18;font-size:22px;box-shadow:none}
+.topbar-brand{font-weight:900;letter-spacing:1.5px;font-size:15px}.topbar-sub{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;font-weight:700}
+nav.legacy-nav{display:none!important}
+.menu-backdrop{position:fixed;inset:0;background:#0009;backdrop-filter:blur(3px);z-index:199;opacity:0;visibility:hidden;transition:.22s}
+.menu-backdrop.open{opacity:1;visibility:visible}
+.side-menu{position:fixed;z-index:200;inset:0 auto 0 0;width:min(84vw,340px);padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));background:#202124;border-right:1px solid #ffffff18;transform:translateX(-105%);transition:transform .25s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;overflow-y:auto;box-shadow:18px 0 45px #0007}
+.side-menu.open{transform:translateX(0)}.side-menu-head{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 20px}.side-menu-title{font-size:23px;font-weight:850;letter-spacing:-.7px}.menu-close{background:transparent;border:0;box-shadow:none;font-size:23px;padding:7px 10px;color:#c9cdd4}
+.menu-group-label{font-size:10px;letter-spacing:1.8px;color:#858b96;font-weight:850;margin:18px 9px 7px}.menu-link{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:transparent;border:0;box-shadow:none;padding:12px 11px;border-radius:11px;color:#e5e7eb;font-size:14px;font-weight:650}.menu-link:active,.menu-link.active{background:#34363b;color:#fff;transform:none}.menu-ico{width:23px;text-align:center;font-size:18px;opacity:.95}.menu-separator{height:1px;background:#ffffff20;margin:17px 3px 4px}.menu-spacer{flex:1;min-height:20px}.menu-profile{display:flex;align-items:center;gap:11px;padding:12px 8px;border-top:1px solid #ffffff20;margin-top:12px}.menu-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#12b99a;color:#061a18;font-weight:900}.menu-profile strong{font-size:13px}.menu-profile small{display:block;color:#a6abb4;font-size:11px;margin-top:2px}
+@media(min-width:760px){.app-topbar{padding:0 24px}.side-menu{width:300px}}
+
+
+.avatar-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.avatar-choice{padding:12px 5px;background:#111b2b;border:1px solid #33445d;border-radius:12px;font-size:27px}.avatar-choice small{display:block;font-size:10px;color:var(--muted);margin-top:5px}.avatar-choice.selected{border-color:#72baff;box-shadow:0 0 15px #3289ff44}.shop-wallet{padding:11px 13px;border-radius:11px;background:#302713;color:#f6d477;font-weight:800}.shop-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.shop-filters label{font-size:10px;color:var(--muted)}.shop-filters select{display:block;width:100%;margin-top:5px;background:#111b2b;color:#e8f1ff;border:1px solid #33445d;border-radius:8px;padding:8px 4px;font-size:11px}.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.shop-item{background:linear-gradient(145deg,#111d30,#0b1220);border:1px solid #33445d;border-radius:13px;padding:11px;min-width:0}.shop-item .shop-icon{font-size:29px}.shop-item strong{display:block;font-size:12px;margin:5px 0}.shop-item small{display:block;color:var(--muted);font-size:10px;line-height:1.4}.shop-item .shop-price{color:#f4d276;font-weight:900;font-size:12px;margin:9px 0}.shop-item button{width:100%;padding:8px 5px;font-size:11px}.rarity-common{color:#c4cbd5}.rarity-uncommon{color:#76d99b}.rarity-rare{color:#75baff}.rarity-epic{color:#c39aff}.rarity-legendary{color:#ffd36b}.rarity-mythic{color:#ff8ad7}.shop-item.rarity-border-common{border-color:#64748b66}.shop-item.rarity-border-uncommon{border-color:#4ade8066}.shop-item.rarity-border-rare{border-color:#60a5fa88}.shop-item.rarity-border-epic{border-color:#c084fc88}.shop-item.rarity-border-legendary{border-color:#facc1588}.shop-item.rarity-border-mythic{border-color:#f472b688}@media(max-width:380px){.shop-filters{grid-template-columns:1fr}.shop-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
-<body><main>
+<body>
+<div class="app-topbar"><button class="menu-open" id="openSideMenu" aria-label="Ouvrir le menu">☰</button><div class="topbar-brand">HERO SYSTEM<span class="topbar-sub">ESPACE PERSONNEL</span></div></div>
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<aside class="side-menu" id="sideMenu" aria-label="Navigation principale" aria-hidden="true">
+ <div class="side-menu-head"><div class="side-menu-title">HERO SYSTEM</div><button class="menu-close" id="closeSideMenu" aria-label="Fermer le menu">✕</button></div>
+ <div class="menu-group-label">ESPACE PERSONNEL</div>
+ <button class="menu-link active" data-menu-tab="missions"><span class="menu-ico">⚔️</span> Missions</button>
+ <button class="menu-link" data-menu-tab="dashboard"><span class="menu-ico">📈</span> Évolution</button>
+ <button class="menu-link" data-menu-tab="stats"><span class="menu-ico">📊</span> Statistiques</button>
+ <button class="menu-link" data-menu-tab="profile"><span class="menu-ico">👤</span> Profil</button>
+ <button class="menu-link" data-menu-tab="hunter"><span class="menu-ico">🛡️</span> Chasseur</button>
+ <div class="menu-separator"></div>
+ <div class="menu-group-label">PROGRESSION</div>
+ <button class="menu-link" data-menu-tab="rank"><span class="menu-ico">🏅</span> Classement</button>
+ <button class="menu-link" data-menu-tab="arena"><span class="menu-ico">👹</span> Boss</button>
+ <button class="menu-link" data-menu-tab="achievements"><span class="menu-ico">🏆</span> Succès & titres</button>
+ <button class="menu-link" data-menu-tab="skills"><span class="menu-ico">✨</span> Talents</button>
+ <button class="menu-link" data-menu-tab="system"><span class="menu-ico">🌌</span> Éveil</button>
+ <button class="menu-link" data-menu-tab="legend"><span class="menu-ico">👑</span> Légende</button>
+ <button class="menu-link" data-menu-tab="history"><span class="menu-ico">📜</span> Historique</button>
+ <div class="menu-spacer"></div><div class="menu-profile"><div class="menu-avatar">W</div><div><strong id="menuProfileName">WYSZHARD</strong><small id="menuProfileLevel">Niveau 1 · Recrue</small></div></div>
+</aside>
+<main>
 <header>
  <div class="row"><div class="kicker">HERO ASSOCIATION · MONSTER ASSOCIATION</div><span class="pill" id="factionPill">HÉROS</span></div>
  <div class="portrait-wrap">
@@ -287,7 +325,7 @@ footer{color:#617b91}
  <div class="stat"><small>MISSIONS</small><strong id="missionStat">0</strong></div>
  <div class="stat"><small>PUISSANCE</small><strong id="powerStat">1</strong></div>
 </section>
-<nav>
+<nav class="legacy-nav">
  <button class="active" data-tab="missions">MISSIONS</button><button data-tab="dashboard">ÉVOLUTION</button><button data-tab="stats">STATS</button><button data-tab="profile">PROFIL</button><button data-tab="rank">CLASSEMENT</button><button data-tab="arena">BOSS</button><button data-tab="achievements">SUCCÈS</button><button data-tab="skills">TALENTS</button><button data-tab="system">ÉVEIL</button><button data-tab="legend">LÉGENDE</button><button data-tab="history">HISTORIQUE</button><button data-tab="hunter">CHASSEUR</button>
 </nav>
 <section id="missions">
@@ -414,6 +452,9 @@ footer{color:#617b91}
  <div class="card"><div class="row"><h2>Statistiques</h2><span class="pill" id="hunterPoints">0 points disponibles</span></div><p class="note">Tu gagnes 5 points par niveau. Répartis-les librement. Ces caractéristiques sont des attributs RPG et ne mesurent pas ton corps.</p><div id="hunterStatList"></div></div>
  <div class="card"><div class="row"><h2>Équipement</h2><span class="pill">Objets équipés</span></div><div class="equipment-grid" id="hunterEquipment"></div></div>
  <div class="card"><div class="row"><h2>Inventaire</h2><span class="pill" id="hunterInventoryCount">0 objets</span></div><div id="hunterInventory"></div></div>
+ <div class="card"><div class="row"><h2>Personnaliser l’avatar</h2><span class="pill">Apparence</span></div><p class="note">Choisis ton apparence. Ton équipement reste visible sur le portrait.</p><div class="avatar-choice-grid" id="hunterAvatarChoices"></div></div>
+ <div class="card shop-card"><div class="row"><h2>Marché des chasseurs</h2><span class="pill">Boutique permanente</span></div><div class="shop-wallet">🪙 Ton solde : <b id="shopGold">0</b> GOLD</div><p class="note">Équipement de tous les rangs, de E à S. Les prix augmentent selon le rang et la rareté. Aucun objet ne disparaît après achat.</p><div class="shop-filters"><label>Rang <select id="shopRank"><option value="all">Tous les rangs</option><option>E</option><option>D</option><option>C</option><option>B</option><option>A</option><option>S</option></select></label><label>Emplacement <select id="shopSlot"><option value="all">Tout</option><option value="weapon">Armes</option><option value="armor">Armures</option><option value="accessory">Accessoires</option></select></label><label>Rareté <select id="shopRarity"><option value="all">Toutes</option><option value="common">Commun</option><option value="uncommon">Peu commun</option><option value="rare">Rare</option><option value="epic">Épique</option><option value="legendary">Légendaire</option><option value="mythic">Mythique</option></select></label></div><div id="hunterShopGrid" class="shop-grid"></div></div>
+
  <div class="card"><div class="row"><h2>Guilde</h2><span class="pill">Niveau 1</span></div><div class="hunter-feature"><strong id="hunterGuildName">GUILDE DE L'AUBE</strong><p class="note">Ta guilde personnelle. Elle progressera avec tes donjons terminés et tes boss vaincus.</p><div class="bar"><div class="fill" id="hunterGuildBar" style="width:0%"></div></div><small id="hunterGuildProgress" class="note">0 / 5 activités</small></div></div>
  <div class="card"><div class="row"><h2>Donjons secrets</h2><span class="pill">Événements rares</span></div><p class="note">Des portails secrets apparaissent dans ton dossier. Chaque défi est indépendant de ton rang de chasseur : c'est le rang du donjon qui fixe sa difficulté.</p><div id="hunterSecretDungeon"></div><button class="primary" id="hunterSecretRefresh">Explorer les portails</button></div>
  <div class="card"><div class="row"><h2>Reliques</h2><span class="pill">Collection</span></div><div id="hunterRelics"></div></div>
@@ -431,7 +472,7 @@ const $=id=>document.getElementById(id);
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 const weekKey=()=>{const d=new Date();const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));x.setUTCDate(x.getUTCDate()+4-(x.getUTCDay()||7));const y=new Date(Date.UTC(x.getUTCFullYear(),0,1));return x.getUTCFullYear()+'-S'+String(Math.ceil((((x-y)/86400000)+1)/7)).padStart(2,'0')};
 
-const defaults={name:'Wyszhard',faction:'hero',xp:0,level:1,levelCurveOffset:null,loginDay:'',loginStreak:0,loginBonus:0,day:today(),checked:[],specialDone:false,rankClass:0,rank:300,rankMissionCount:0,classStartXp:0,rankStartOverride:null,personalStartApplied:false,personalDifficultyOffset:0,personalRankXpBoostApplied:false,promotionChecks:[],promotionCheckClass:-1,history:[],totalMissions:0,week:weekKey(),weeklyCount:0,weeklyClaimed:false,progress:{},timers:{},rivalTicks:0,bossClaimed:false,skillUnlocks:[],legendUnlocked:false,legendQuests:0,weeklyDays:[],weeklyTypes:{},weeklyRewardClaimed:false,month: new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0'),monthlyCount:0,monthlyDays:[],monthlyTypes:{},monthlyWeeks:[],monthlyRewardClaimed:false,stats:{push:0,squat:0,plank:0,walk:0,abs:0,dips:0,pullups:0},systemSkills:[],evaluations:[],systemEvents:[],trialClaimedWeek:'',unlockedTitles:[],activeTitle:'recrue',extremeDone:{},gold:0,hunterClass:'Chevalier',hunterStats:{force:0,endurance:0,agility:0,vitality:0,discipline:0},hunterItems:[],hunterEquipped:{weapon:null,armor:null,accessory:null},hunterTitles:['Recrue'],hunterActiveTitle:'Recrue',hunterGuild:'Aube',hunterBossKills:0,hunterDungeonClears:0};
+const defaults={name:'Wyszhard',faction:'hero',xp:0,level:1,levelCurveOffset:null,loginDay:'',loginStreak:0,loginBonus:0,day:today(),checked:[],specialDone:false,rankClass:0,rank:300,rankMissionCount:0,classStartXp:0,rankStartOverride:null,personalStartApplied:false,personalDifficultyOffset:0,personalRankXpBoostApplied:false,promotionChecks:[],promotionCheckClass:-1,history:[],totalMissions:0,week:weekKey(),weeklyCount:0,weeklyClaimed:false,progress:{},timers:{},rivalTicks:0,bossClaimed:false,skillUnlocks:[],legendUnlocked:false,legendQuests:0,weeklyDays:[],weeklyTypes:{},weeklyRewardClaimed:false,month: new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0'),monthlyCount:0,monthlyDays:[],monthlyTypes:{},monthlyWeeks:[],monthlyRewardClaimed:false,stats:{push:0,squat:0,plank:0,walk:0,abs:0,dips:0,pullups:0},systemSkills:[],evaluations:[],systemEvents:[],trialClaimedWeek:'',unlockedTitles:[],activeTitle:'recrue',extremeDone:{},gold:0,hunterAvatar:'🧑‍🚀',hunterClass:'Chevalier',hunterStats:{force:0,endurance:0,agility:0,vitality:0,discipline:0},hunterItems:[],hunterEquipped:{weapon:null,armor:null,accessory:null},hunterTitles:['Recrue'],hunterActiveTitle:'Recrue',hunterGuild:'Aube',hunterBossKills:0,hunterDungeonClears:0,level216SetupApplied:false};
 let trainingSeconds=0,trainingRunning=false,trainingStarted=0;let s={...defaults};let loadedExistingSave=false;try{const v=JSON.parse(localStorage.getItem('wyszhard_longterm_v1')||'null');if(v){s={...defaults,...v};loadedExistingSave=true}}catch(e){}
 s.progress=s.progress||{};s.timers=s.timers||{};s.skillUnlocks=s.skillUnlocks||[];s.rivalTicks=Number(s.rivalTicks||0);s.bossClaimed=!!s.bossClaimed;s.legendUnlocked=!!s.legendUnlocked;s.legendQuests=Math.max(0,Number(s.legendQuests||0));s.legendUnlocked=!!s.legendUnlocked;s.legendQuests=Math.max(0,Number(s.legendQuests||0));s.weeklyDays=s.weeklyDays||[];s.weeklyTypes=s.weeklyTypes||{};s.monthlyDays=s.monthlyDays||[];s.monthlyTypes=s.monthlyTypes||{};s.monthlyWeeks=s.monthlyWeeks||[];s.stats={push:0,squat:0,plank:0,walk:0,abs:0,dips:0,pullups:0,...(s.stats||{})};s.weeklyRewardClaimed=!!s.weeklyRewardClaimed;s.monthlyRewardClaimed=!!s.monthlyRewardClaimed;s.unlockedTitles=s.unlockedTitles||[];s.activeTitle=s.activeTitle||'recrue';s.classStartXp=Number(s.classStartXp||0);
 s.systemSkills=Array.isArray(s.systemSkills)?s.systemSkills:[];s.evaluations=Array.isArray(s.evaluations)?s.evaluations:[];s.systemEvents=Array.isArray(s.systemEvents)?s.systemEvents:[];s.trialClaimedWeek=s.trialClaimedWeek||'';
@@ -936,7 +977,26 @@ function renderPromotionChallenge(){
 }
 
 function render(){
- applyLoginStreak();refreshDay();s.level=level();tasks=dailyTasks();setTheme();
+ /* Configuration personnelle niveau 216 : attribution unique, sans effacer l'historique. */
+if(!s.level216SetupApplied){
+ s.faction='hero';
+ s.levelCurveOffset=0;
+ s.xp=levelThreshold(216);
+ s.level=216;
+ s.rankClass=1;
+ s.rankStartOverride=null;
+ s.classStartXp=s.xp;
+ s.rank=200;
+ s.personalStartApplied=true;
+ s.personalRankXpBoostApplied=true;
+ s.personalDifficultyOffset=0;
+ s.gold=(Number(s.gold)||0)+54000;
+ s.hunterStats={force:230,endurance:220,agility:210,vitality:210,discipline:210};
+ s.hunterStatSpent=undefined;
+ s.level216SetupApplied=true;
+ save();
+}
+applyLoginStreak();refreshDay();s.level=level();tasks=dailyTasks();setTheme();
  $('heroName').textContent=s.name.toUpperCase();$('factionPill').textContent=s.faction==='hero'?'HÉROS':'DÉMON';
  if(s.faction==='hero')syncHeroRank();
  $('rankLine').textContent=s.faction==='hero'?`CLASSE ${className()} · RANG ${s.rank}`:`FLÉAU ${threat()} · PUISSANCE ${s.xp+1}`;
@@ -1197,17 +1257,46 @@ const hunterBossLoot=[
  {id:'starseal',name:'Sceau de l’astre',slot:'accessory',icon:'💠',rarity:'unique',xpBonus:4,desc:'Un sceau obtenu auprès du Colosse Astral.'}
 ];
 function hunterStatSpent(){return hunterStatData.reduce((n,x)=>n+Math.max(0,Number(s.hunterStats[x[0]]||0)),0)}
-function hunterStatPoints(){return Math.max(0,Math.max(0,level()-1)*5-hunterStatSpent())}
+function hunterStatPoints(){return Math.max(0,Math.max(1,level())*5-hunterStatSpent())}
 function hunterItem(id){return (s.hunterItems||[]).find(x=>x.id===id)}
 function grantHunterBossLoot(){const available=hunterBossLoot.filter(x=>!(s.hunterItems||[]).some(i=>i.id===x.id));if(available.length){const item=available[(Number(s.hunterBossKills)||0)%available.length];s.hunterItems.push({...item,obtainedAt:today()});s.hunterTitles=s.hunterTitles||['Recrue'];if(!s.hunterTitles.includes('Briseur de boss'))s.hunterTitles.push('Briseur de boss')}else{s.gold=(Number(s.gold)||0)+25}}
 function hunterEquip(id){const item=hunterItem(id);if(!item)return;s.hunterEquipped[item.slot]=s.hunterEquipped[item.slot]===id?null:id;save();renderHunterPanel()}
+
+const hunterAvatarChoices=[['🧑‍🚀','Explorateur'],['🛡️','Gardien'],['🧙','Mage'],['🥷','Ombre'],['🧝','Rôdeur'],['👑','Souverain'],['🤖','Automate'],['🧛','Nocturne'],['🧟','Spectre']];
+const hunterShopItems=[];
+const shopTiers=[
+ {rank:'E',base:45,icons:{weapon:['🗡️','🏹'],armor:['🧥','🛡️'],accessory:['💍','🧿']},names:{weapon:['Dague rouillée','Arc de novice'],armor:['Veste de recrue','Bouclier fendu'],accessory:['Anneau terni','Pierre porte-bonheur']}},
+ {rank:'D',base:180,icons:{weapon:['⚔️','🏹'],armor:['🥋','🛡️'],accessory:['📿','💠']},names:{weapon:['Lame du veilleur','Arc du pisteur'],armor:['Cuirasse du veilleur','Égide de bronze'],accessory:['Collier du veilleur','Sceau de bronze']}},
+ {rank:'C',base:520,icons:{weapon:['🗡️','🔱'],armor:['🦺','🛡️'],accessory:['🔮','💎']},names:{weapon:['Sabre runique','Trident des marées'],armor:['Armure runique','Bouclier des marées'],accessory:['Orbe runique','Gemme des marées']}},
+ {rank:'B',base:1350,icons:{weapon:['⚔️','🪓'],armor:['🛡️','🥷'],accessory:['💠','📿']},names:{weapon:['Lame du faucon','Hache du colosse'],armor:['Harnois du faucon','Armure du colosse'],accessory:['Sceau du faucon','Talisman du colosse']}},
+ {rank:'A',base:3400,icons:{weapon:['🌩️','🔥'],armor:['🦾','🛡️'],accessory:['🔷','🌙']},names:{weapon:['Fendeur d’orage','Lame du brasier'],armor:['Armure céleste','Égide du brasier'],accessory:['Cœur d’orage','Amulette lunaire']}},
+ {rank:'S',base:8500,icons:{weapon:['🌌','🐉'],armor:['👑','🪽'],accessory:['✨','☄️']},names:{weapon:['Éclipse souveraine','Croquemort draconique'],armor:['Tenue du monarque','Ailes du néant'],accessory:['Noyau astral','Œil du dragon']}}
+];
+const rarityDefs=[['common','Commun',1,0],['uncommon','Peu commun',1.45,1],['rare','Rare',2.2,2],['epic','Épique',3.4,3],['legendary','Légendaire',5.2,4],['mythic','Mythique',8,5]];
+shopTiers.forEach((tier,ri)=>['weapon','armor','accessory'].forEach((slot,si)=>rarityDefs.forEach((rar,qi)=>{
+ const variant=qi%2, price=Math.round(tier.base*rar[2]*(slot==='weapon'?1.12:slot==='armor'?1.08:0.9)/5)*5;
+ const id=`shop-${tier.rank}-${slot}-${rar[0]}`;
+ hunterShopItems.push({id,name:tier.names[slot][variant]+' · '+rar[1],slot,icon:tier.icons[slot][variant],rank:tier.rank,rarity:rar[0],rarityLabel:rar[1],price,xpBonus:rar[3],desc:`Équipement de rang ${tier.rank} · ${rar[1].toLowerCase()} · bonus EXP +${rar[3]}%`});
+})));
+function renderHunterShop(){
+ const grid=$('hunterShopGrid');if(!grid)return;
+ $('shopGold').textContent=Number(s.gold||0).toLocaleString('fr-FR');
+ const rank=$('shopRank')?.value||'all',slot=$('shopSlot')?.value||'all',rarity=$('shopRarity')?.value||'all';
+ const items=hunterShopItems.filter(it=>(rank==='all'||it.rank===rank)&&(slot==='all'||it.slot===slot)&&(rarity==='all'||it.rarity===rarity));
+ grid.innerHTML=items.map(it=>{const owned=(s.hunterItems||[]).some(x=>x.id===it.id);return `<article class="shop-item rarity-border-${it.rarity}"><div class="shop-icon">${it.icon}</div><span class="item-rarity rarity-${it.rarity}">${it.rarityLabel.toUpperCase()} · RANG ${it.rank}</span><strong>${it.name}</strong><small>${it.slot==='weapon'?'Arme':it.slot==='armor'?'Armure':'Accessoire'} · ${it.desc}</small><div class="shop-price">🪙 ${it.price.toLocaleString('fr-FR')} GOLD</div><button type="button" data-buy-item="${it.id}" ${owned?'disabled':''}>${owned?'Déjà possédé':Number(s.gold||0)<it.price?'Gold insuffisant':'Acheter'}</button></article>`}).join('')||'<p class="note">Aucun objet ne correspond à ces filtres.</p>';
+ grid.querySelectorAll('[data-buy-item]').forEach(b=>b.onclick=()=>buyHunterShopItem(b.dataset.buyItem));
+}
+function buyHunterShopItem(id){const it=hunterShopItems.find(x=>x.id===id);if(!it)return;if((s.hunterItems||[]).some(x=>x.id===id)){alert('Tu possèdes déjà cet objet.');return;}if(Number(s.gold||0)<it.price){alert('Tu n’as pas assez de Gold.');return;}s.gold-=it.price;s.hunterItems.push({...it,obtainedAt:today(),source:'shop'});save();renderHunterPanel();}
+function renderAvatarChoices(){const el=$('hunterAvatarChoices');if(!el)return;el.innerHTML=hunterAvatarChoices.map(([emoji,label])=>`<button type="button" class="avatar-choice ${s.hunterAvatar===emoji?'selected':''}" data-avatar="${emoji}">${emoji}<small>${label}</small></button>`).join('');el.querySelectorAll('[data-avatar]').forEach(b=>b.onclick=()=>{s.hunterAvatar=b.dataset.avatar;save();renderHunterPanel()});}
+
 function renderHunterPanel(){
  if(!$('hunterAvatar'))return;
- const cls=hunterClassData.find(x=>x[0]===s.hunterClass)||hunterClassData[0];const worn=Object.values(s.hunterEquipped||{}).map(hunterItem).filter(Boolean);$('hunterAvatar').innerHTML=`<span class="hunter-avatar-base">${cls[1]}</span>${worn.map((it,i)=>`<i class="hunter-avatar-item hunter-avatar-item-${i}">${it.icon}</i>`).join('')}`;$('hunterName').textContent=(s.name||'Wyszhard').toUpperCase();$('hunterTitle').textContent=(s.hunterActiveTitle||'Recrue').toUpperCase();$('hunterClassLabel').textContent='CLASSE · '+s.hunterClass.toUpperCase();$('hunterGold').textContent=(Number(s.gold)||0).toLocaleString('fr-FR');$('hunterLevel').textContent='NIV. '+level();
- $('hunterClasses').innerHTML=hunterClassData.map(x=>`<button class="class-choice ${s.hunterClass===x[0]?'selected':''}" data-hclass="${x[0]}"><span style="font-size:25px">${x[1]}</span><strong>${x[0]}</strong></button>`).join('');$('hunterClasses').querySelectorAll('[data-hclass]').forEach(b=>b.onclick=()=>{s.hunterClass=b.dataset.hclass;save();renderHunterPanel()});
- $('hunterPoints').textContent=hunterStatPoints()+' points disponibles';$('hunterStatList').innerHTML=hunterStatData.map(x=>`<div class="hunter-stat"><div><strong>${x[1]}</strong><small>Attribut RPG</small></div><b>${Number(s.hunterStats[x[0]]||0)}</b><button data-hstat="${x[0]}" ${hunterStatPoints()<1?'disabled':''}>+1</button></div>`).join('');$('hunterStatList').querySelectorAll('[data-hstat]').forEach(b=>b.onclick=()=>{if(hunterStatPoints()<1)return;s.hunterStats[b.dataset.hstat]=(Number(s.hunterStats[b.dataset.hstat])||0)+1;save();renderHunterPanel()});
+ const cls=hunterClassData.find(x=>x[0]===s.hunterClass)||hunterClassData[0];const avatar=s.hunterAvatar||cls[1];const worn=Object.values(s.hunterEquipped||{}).map(hunterItem).filter(Boolean);$('hunterAvatar').innerHTML=`<span class="hunter-avatar-base">${avatar}</span>${worn.map((it,i)=>`<i class="hunter-avatar-item hunter-avatar-item-${i}">${it.icon}</i>`).join('')}`;$('hunterName').textContent=(s.name||'Wyszhard').toUpperCase();$('hunterTitle').textContent=(s.hunterActiveTitle||'Recrue').toUpperCase();$('hunterClassLabel').textContent='CLASSE · '+s.hunterClass.toUpperCase();$('hunterGold').textContent=(Number(s.gold)||0).toLocaleString('fr-FR');$('hunterLevel').textContent='NIV. '+level();
+ $('hunterClasses').innerHTML=hunterClassData.map(x=>`<button type="button" class="class-choice ${s.hunterClass===x[0]?'selected':''}" data-hclass="${x[0]}"><span style="font-size:25px">${x[1]}</span><strong>${x[0]}</strong></button>`).join('');$('hunterClasses').querySelectorAll('[data-hclass]').forEach(b=>b.onclick=()=>{s.hunterClass=b.dataset.hclass;save();renderHunterPanel()});
+ $('hunterPoints').textContent=hunterStatPoints()+' points disponibles · '+(Math.max(1,level())*5)+' gagnés au total';$('hunterStatList').innerHTML=hunterStatData.map(x=>`<div class="hunter-stat"><div><strong>${x[1]}</strong><small>Attribut RPG</small></div><b>${Number(s.hunterStats[x[0]]||0)}</b><button type="button" data-hstat="${x[0]}" ${hunterStatPoints()<1?'disabled':''}>+1</button></div>`).join('');$('hunterStatList').querySelectorAll('[data-hstat]').forEach(b=>b.onclick=()=>{if(hunterStatPoints()<1){alert('Tu n’as plus de points disponibles.');return;}const key=b.dataset.hstat;if(!hunterStatData.some(x=>x[0]===key))return;s.hunterStats[key]=(Number(s.hunterStats[key])||0)+1;save();renderHunterPanel()});
  const slots=[['weapon','Arme','⚔️'],['armor','Armure','🛡️'],['accessory','Accessoire','💍']];$('hunterEquipment').innerHTML=slots.map(x=>{const it=hunterItem(s.hunterEquipped[x[0]]);return `<div class="equipment-slot"><div class="slot-icon">${it?it.icon:x[2]}</div><small>${x[1]}</small><strong>${it?it.name:'Emplacement vide'}</strong>${it?`<button data-unequip="${x[0]}">Retirer</button>`:''}</div>`}).join('');$('hunterEquipment').querySelectorAll('[data-unequip]').forEach(b=>b.onclick=()=>{s.hunterEquipped[b.dataset.unequip]=null;save();renderHunterPanel()});
  $('hunterInventoryCount').textContent=(s.hunterItems||[]).length+' objets';$('hunterInventory').innerHTML=(s.hunterItems||[]).length?s.hunterItems.map(it=>{const eq=Object.values(s.hunterEquipped).includes(it.id);return `<div class="hunter-item"><div><span class="item-rarity rarity-${it.rarity}">${it.rarity==='unique'?'UNIQUE':'LÉGENDAIRE'}</span><strong>${it.icon} ${it.name}</strong><small class="hunter-mini">${it.desc} · Bonus EXP +${it.xpBonus}%</small></div><button data-equip="${it.id}">${eq?'Équipé ✓':'Équiper'}</button></div>`}).join(''):'<p class="note">Ton inventaire est vide. Les récompenses exclusives se trouvent sur les boss.</p>';$('hunterInventory').querySelectorAll('[data-equip]').forEach(b=>b.onclick=()=>hunterEquip(b.dataset.equip));
+ renderAvatarChoices();renderHunterShop();
  $('hunterGuildName').textContent='GUILDE '+(s.hunterGuild||'Aube').toUpperCase();const gp=(Number(s.totalMissions)||0)+(Number(s.hunterBossKills)||0)*3;$('hunterGuildBar').style.width=(gp%5)/5*100+'%';$('hunterGuildProgress').textContent=(gp%5)+' / 5 activités avant le prochain niveau';
  const secret=['Faille du crépuscule · Rang E','Sanctuaire englouti · Rang C','Porte du néant · Rang A','Abîme du souverain · Rang S'];const pick=secret[(Math.floor(Date.now()/86400000)+Number(s.hunterDungeonClears||0))%secret.length];$('hunterSecretDungeon').innerHTML=`<div class="hunter-feature"><strong>PORTAIL DÉTECTÉ</strong><p>${pick}</p><small class="hunter-mini">Les donjons gardent leur difficulté fixe, quel que soit ton rang de chasseur. Préparation et récupération avant tout défi.</small></div>`;
  $('hunterRelics').innerHTML=(s.hunterItems||[]).filter(x=>x.slot==='accessory').map(x=>`<div class="listrow"><span>${x.icon} ${x.name}</span><b class="item-rarity rarity-${x.rarity}">RELIQUE</b></div>`).join('')||'<p class="note">Aucune relique découverte pour le moment.</p>';
@@ -1221,6 +1310,16 @@ render();
 renderHunterPanel();
 renderSession();
 renderExtreme();
+
+
+// Filtres de la boutique
+['shopRank','shopSlot','shopRarity'].forEach(id=>{const el=$(id);if(el)el.addEventListener('change',renderHunterShop)});
+// Navigation latérale façon ChatGPT
+function closeSideMenu(){const m=$('sideMenu'),b=$('menuBackdrop');if(m)m.classList.remove('open');if(b)b.classList.remove('open');if(m)m.setAttribute('aria-hidden','true');document.body.classList.remove('menu-visible')}
+function openSideMenu(){const m=$('sideMenu'),b=$('menuBackdrop');if(m)m.classList.add('open');if(b)b.classList.add('open');if(m)m.setAttribute('aria-hidden','false');document.body.classList.add('menu-visible')}
+$('openSideMenu')?.addEventListener('click',openSideMenu);$('closeSideMenu')?.addEventListener('click',closeSideMenu);$('menuBackdrop')?.addEventListener('click',closeSideMenu);
+document.querySelectorAll('[data-menu-tab]').forEach(btn=>btn.addEventListener('click',()=>{const tab=btn.dataset.menuTab;const target=document.querySelector('nav button[data-tab="'+tab+'"]');if(target)target.click();document.querySelectorAll('[data-menu-tab]').forEach(x=>x.classList.toggle('active',x===btn));closeSideMenu();if(tab==='hunter')renderHunterPanel();if($('menuProfileName'))$('menuProfileName').textContent=(s.name||'Wyszhard').toUpperCase();if($('menuProfileLevel'))$('menuProfileLevel').textContent='Niveau '+level()+' · '+(s.hunterActiveTitle||'Recrue')}));
+if($('menuProfileName'))$('menuProfileName').textContent=(s.name||'Wyszhard').toUpperCase();if($('menuProfileLevel'))$('menuProfileLevel').textContent='Niveau '+level()+' · '+(s.hunterActiveTitle||'Recrue');
 
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
