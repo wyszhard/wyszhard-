@@ -1218,7 +1218,7 @@ const systemSkillNodes=[
  {id:'focus',name:'Précision',branch:'TECHNIQUE',icon:'⌖',desc:'Privilégier la qualité d’exécution.',need:12,cost:1},
  {id:'discipline',name:'Régularité',branch:'DISCIPLINE',icon:'✦',desc:'Construire une progression durable.',need:25,cost:3}
 ];
-function systemPointBalance(){const earned=Math.floor((Number(s.totalMissions)||0)/4);const spent=systemSkillNodes.filter(n=>s.systemSkills.includes(n.id)).reduce((a,n)=>a+n.cost,0);return Math.max(0,earned-spent)}
+function systemPointBalance(){s.systemSkills=Array.isArray(s.systemSkills)?s.systemSkills:[];const earned=Math.floor((Number(s.totalMissions)||0)/4);const spent=systemSkillNodes.filter(n=>s.systemSkills.includes(n.id)).reduce((a,n)=>a+n.cost,0);return Math.max(0,earned-spent)}
 function systemDomainCounts(){const c={strength:0,endurance:0,mobility:0,technique:0,recovery:0};(s.history||[]).forEach(h=>{if(c[h.type]!==undefined)c[h.type]++});return c}
 function systemPhysicalScores(){const c=systemDomainCounts(),max=Math.max(1,...Object.values(c));const rec=s.stats||{};return [
  {name:'Force',value:Math.min(100,Math.round(c.strength/max*65+Math.min(35,(rec.push||0)/2+(rec.squat||0)/5))) ,hint:(c.strength||0)+' missions de renforcement'},
@@ -1229,9 +1229,13 @@ function systemPhysicalScores(){const c=systemDomainCounts(),max=Math.max(1,...O
 ]}
 function systemAddEvent(title,detail){s.systemEvents=s.systemEvents||[];s.systemEvents.unshift({title,detail,date:new Date().toLocaleDateString('fr-FR')});s.systemEvents=s.systemEvents.slice(0,12)}
 function renderSystemPanel(){
+ // Valeurs par défaut pour les anciennes sauvegardes : ne jamais laisser le panneau bloqué sur son niveau HTML initial.
+ s.systemSkills=Array.isArray(s.systemSkills)?s.systemSkills:[];
+ s.systemEvents=Array.isArray(s.systemEvents)?s.systemEvents:[];
+ s.evaluations=Array.isArray(s.evaluations)?s.evaluations:[];
+ s.history=Array.isArray(s.history)?s.history:[];
  const points=systemPointBalance(),scores=systemPhysicalScores(),counts=systemDomainCounts();
- if(level()<216){s.xp=Math.max(Number(s.xp)||0,levelThreshold(216));s.levelCurveOffset=0;s.level=216;save()}
- $('sysLevel').textContent=String(level());$('sysLevel').dataset.synced='true';$('sysPoints').textContent=points;$('sysAssessments').textContent=(s.evaluations||[]).length;
+ $('sysLevel').textContent=String(level());$('sysLevel').dataset.synced='true';$('sysPoints').textContent=points;$('sysAssessments').textContent=s.evaluations.length;
  $('physicalProfile').innerHTML=scores.map(x=>`<div class="system-stat"><small>${x.name.toUpperCase()}</small><strong>${x.value}<small>/100</small></strong><div class="system-meter"><i style="width:${x.value}%"></i></div><small>${x.hint}</small></div>`).join('');
  $('systemSkillTree').innerHTML=systemSkillNodes.map(n=>{const owned=s.systemSkills.includes(n.id),available=Number(s.totalMissions||0)>=n.need&&points>=n.cost;return `<div class="system-skill ${owned?'unlocked':''}"><small>${n.branch} · ${n.icon}</small><strong>${n.name}</strong><small>${n.desc}</small><span class="system-chip">${owned?'COMPÉTENCE ACQUISE':n.need+' missions · '+n.cost+' point(s)'}</span><button type="button" data-system-skill="${n.id}" ${owned||!available?'disabled':''}>${owned?'Débloquée ✓':available?'Débloquer':'Verrouillée'}</button></div>`}).join('');
  const recent=(s.history||[]).filter(h=>{const d=new Date(String(h.dateKey||'')+'T00:00:00');return !isNaN(d)&&((Date.now()-d.getTime())/86400000)<=7});
